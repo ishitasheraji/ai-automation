@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>Analytics Overview</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="carousel.html" class="nav-link">🎨 Carousel</a>
+            <a href="radar.html" class="nav-link">📡 Radar</a>
+            <a href="schedule.html" class="nav-link">📅 Schedule</a>
+            <a href="analytics.html" class="nav-link active">📊 Analytics</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+            <div class="nav-dropdown">
+                <button type="button" class="nav-link dropdown-toggle" onclick="toggleDropdown()">➕ More Tools</button>
+                <div id="moreToolsMenu" class="dropdown-menu">
+                    <a class="dropdown-item" href="suggestions.html">Suggestions</a>
+                    <a class="dropdown-item" href="templates.html">Templates</a>
+                    <a class="dropdown-item" href="ideas.html">Daily Ideas</a>
+                    <a class="dropdown-item" href="batch.html">Batch Content</a>
+                    <a class="dropdown-item" href="repurpose.html">Repurpose</a>
+                    <a class="dropdown-item" href="multiformat.html">Cross-platform Reformat</a>
+                    <a class="dropdown-item" href="voice.html">Voice Caption</a>
+                    <a class="dropdown-item" href="digest.html">Weekly Digest</a>
+                    <a class="dropdown-item" href="hashtag.html">Hashtag Tracker</a>
+                    <a class="dropdown-item" href="inbox.html">Comment/DM Digest</a>
+                    <a class="dropdown-item" href="burnout.html">Burnout Scheduling</a>
+                    <a class="dropdown-item" href="collab.html">Brand Deal Tracker</a>
+                </div>
+            </div>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Performance Metrics</p>
+            <h2>AI Analytics & Growth ROI Dashboard</h2>
+            <p>Analyze engagement trends, forecast sponsorship revenue, and scale monthly reach.</p>
+            <p class="daily-spark" id="dailySpark">Your daily content spark will appear here.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Total Reach</span>
+                <strong id="statAnalyticsReach">342.8K</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Avg Engagement</span>
+                <strong id="statAnalyticsEngagement">6.42%</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Est. ROI</span>
+                <strong id="statImpressions">$4,250</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI ROI & Growth Forecast Tool -->
+    <section class="content-card" style="margin-top: 24px; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); border: 1px solid rgba(99,102,241,0.3);">
+        <h3>🎯 AI Creator ROI & Growth Forecaster</h3>
+        <p class="card-desc">Simulate monthly audience reach and estimated sponsorship revenue based on posting frequency.</p>
+        <form onsubmit="handleCalculateROI(event)" style="display:flex; gap:16px; flex-wrap:wrap; margin-top:16px; align-items:flex-end;">
+            <div style="flex:1; min-width:180px;">
+                <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:6px; color:#cbd5e1;">Posts per Week</label>
+                <input type="number" id="postFreq" value="5" min="1" max="28" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+            </div>
+            <div style="flex:1; min-width:200px;">
+                <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:6px; color:#cbd5e1;">Target Niche</label>
+                <select id="targetNiche" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                    <option value="Tech & AI">Tech & AI Automation</option>
+                    <option value="Finance & SaaS">Finance & SaaS</option>
+                    <option value="Lifestyle & Fitness">Lifestyle & Fitness</option>
+                </select>
+            </div>
+            <button type="submit" class="action-btn primary">🚀 Forecast Growth</button>
+        </form>
+        <div id="forecastResults" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-top:20px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1);">
+            <div style="background:rgba(255,255,255,0.05); padding:16px; border-radius:12px;">
+                <span style="font-size:0.8rem; color:#94a3b8;">Est. Monthly Impressions</span>
+                <div id="fcImpressions" style="font-size:1.4rem; font-weight:700; color:#10b981; margin-top:4px;">178,500</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.05); padding:16px; border-radius:12px;">
+                <span style="font-size:0.8rem; color:#94a3b8;">Est. New Followers</span>
+                <div id="fcFollowers" style="font-size:1.4rem; font-weight:700; color:#6366f1; margin-top:4px;">+3,927</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.05); padding:16px; border-radius:12px;">
+                <span style="font-size:0.8rem; color:#94a3b8;">Est. Sponsorship Revenue</span>
+                <div id="fcRevenue" style="font-size:1.4rem; font-weight:700; color:#f59e0b; margin-top:4px;">$6,247</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Content Scorer Widget -->
+    <section class="content-card" style="margin-top:24px; border:1px solid rgba(16,185,129,0.4); background:linear-gradient(135deg, rgba(6,78,59,0.7) 0%, rgba(15,23,42,0.9) 100%);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+                <h3 style="color:#10b981; margin:0;">✨ AI Content Scorer & Virality Predictor</h3>
+                <p style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;">Predict engagement potential before publishing with real-time AI suggestions.</p>
+            </div>
+            <button onclick="handleScoreContent()" class="action-btn primary" style="background:#10b981;">⚡ Score Draft Post</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 300px; gap:20px; margin-top:16px;">
+            <textarea id="scorerPostInput" rows="4" placeholder="Paste your draft caption here to calculate virality score..." style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">Why is nobody talking about this secret AI productivity stack? Save 10+ hours every week! Comment "AI" to get instant template link. 🚀 #CreatorLife</textarea>
+            
+            <div style="background:rgba(15,23,42,0.8); border-radius:12px; padding:16px; border:1px solid rgba(255,255,255,0.1); text-align:center;">
+                <div style="font-size:0.8rem; color:#94a3b8;">Predicted Virality Score</div>
+                <div id="viralityScoreVal" style="font-size:2.8rem; font-weight:800; color:#10b981; margin:6px 0;">92/100</div>
+                <span id="viralityRatingBadge" style="background:rgba(16,185,129,0.2); color:#10b981; padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:700;">High potential 🔥</span>
+            </div>
+        </div>
+
+        <div style="margin-top:16px;">
+            <h4 style="margin-bottom:8px; font-size:0.9rem; color:#cbd5e1;">💡 AI Optimization Suggestions:</h4>
+            <div id="scorerSuggestionsList" style="display:flex; flex-direction:column; gap:6px;">
+                <div style="font-size:0.85rem; color:#34d399;">✓ Post structure is well-optimized for maximum reach & conversion!</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitor Benchmarking Matrix -->
+    <section class="content-card" style="margin-top:24px; border:1px solid rgba(99,102,241,0.3);">
+        <h3>📡 Competitor Benchmarking & Content Gap Radar</h3>
+        <p class="card-desc">Compare posting frequency, average engagement, and growth velocity against top niche competitors.</p>
+        
+        <div style="overflow-x:auto; margin-top:16px;">
+            <table style="width:100%; border-collapse:collapse; font-size:0.88rem; color:#cbd5e1;">
+                <thead>
+                    <tr style="border-bottom:1px solid rgba(255,255,255,0.1); text-align:left;">
+                        <th style="padding:10px;">Account / Brand</th>
+                        <th style="padding:10px;">Platform</th>
+                        <th style="padding:10px;">Post Frequency</th>
+                        <th style="padding:10px;">Avg Engagement</th>
+                        <th style="padding:10px;">Est. ROI / Post</th>
+                        <th style="padding:10px;">Content Gap Opportunity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid rgba(255,255,255,0.05); background:rgba(99,102,241,0.1);">
+                        <td style="padding:10px; font-weight:700; color:#fff;">⭐ You (SocialFlow Studio)</td>
+                        <td style="padding:10px;">Multi-Channel</td>
+                        <td style="padding:10px;">5 posts/wk</td>
+                        <td style="padding:10px; color:#10b981; font-weight:700;">6.42%</td>
+                        <td style="padding:10px; color:#f59e0b; font-weight:700;">$240 / post</td>
+                        <td style="padding:10px; color:#818cf8;">High Carousel Conversion</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                        <td style="padding:10px; font-weight:600; color:#fff;">@techcreator_pro</td>
+                        <td style="padding:10px;">Instagram</td>
+                        <td style="padding:10px;">7 posts/wk</td>
+                        <td style="padding:10px;">4.12%</td>
+                        <td style="padding:10px;">$180 / post</td>
+                        <td style="padding:10px; color:#ef4444;">Low Short-form Video frequency</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                        <td style="padding:10px; font-weight:600; color:#fff;">@saas_growth_daily</td>
+                        <td style="padding:10px;">LinkedIn</td>
+                        <td style="padding:10px;">3 posts/wk</td>
+                        <td style="padding:10px;">3.85%</td>
+                        <td style="padding:10px;">$310 / post</td>
+                        <td style="padding:10px; color:#10b981;">Opportunity: Daily carousel breakdowns</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <main class="dashboard-grid">
+        <section class="stat-card">
+            <div class="card-heading">
+                <h2>📈 Performance Dashboard & Growth Over Time</h2>
+                <p>Track engagement, reach, follower growth, and ROI-per-post over time.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span>Total Reach</span>
+                    <strong>342.8K</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Follower Growth</span>
+                    <strong style="color:#6366f1;">+4.3K</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Avg Engagement</span>
+                    <strong style="color:#10b981;">6.42%</strong>
+                </div>
+                <div class="stat-item">
+                    <span>ROI-per-Post</span>
+                    <strong style="color:#f59e0b;">$240.50</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-card">
+            <div class="card-heading">
+                <h2>📊 Reach & Engagement Growth Chart</h2>
+                <p>Monitor performance trends over the past 30 days.</p>
+            </div>
+            <canvas id="analyticsChart"></canvas>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <h3>🤖 Trendora: AI Agent Manager</h3>
+            <p>AI-powered social media automation platform for content creation, scheduling and analytics.</p>
+        </div>
+        <div class="footer-center">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </div>
+        <div class="footer-right">
+            <p>Made by Ishita</p>
+            <p>2026 © All Rights Reserved</p>
+        </div>
+    </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+<script>
+    async function handleScoreContent() {
+        const content = document.getElementById('scorerPostInput').value;
+        if (!content) {
+            showToast('Please enter post text to score.', 'warning');
+            return;
+        }
+
+        try {
+            const res = await fetch('/api/score_content', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ content, platform: 'Instagram' })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+                document.getElementById('viralityScoreVal').innerText = `${data.score}/100`;
+                document.getElementById('viralityRatingBadge').innerText = `${data.predicted_virality} 🔥`;
+
+                const list = document.getElementById('scorerSuggestionsList');
+                list.innerHTML = '';
+                data.suggestions.forEach(sugg => {
+                    const div = document.createElement('div');
+                    div.style.cssText = 'font-size:0.85rem; color:#cbd5e1;';
+                    div.innerHTML = `💡 <strong>Suggestion:</strong> ${sugg}`;
+                    list.appendChild(div);
+                });
+
+                showToast(`Post virality score calculated: ${data.score}/100`, 'success');
+            }
+        } catch (err) {
+            console.error('Error scoring content:', err);
+            showToast('Failed to score post content.', 'error');
+        }
+    }
+</script>
+</body>
+</html>

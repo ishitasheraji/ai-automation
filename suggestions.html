@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Post Suggestions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .suggestions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .suggestions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.08), rgba(234, 88, 12, 0.04));
+            border-radius: 20px;
+            border: 1px solid rgba(230, 215, 200, 0.6);
+            color: #2D2522;
+        }
+
+        .suggestions-header h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: #2D2522;
+        }
+
+        .back-btn {
+            background: rgba(249, 115, 22, 0.1);
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            color: #EA580C;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(249, 115, 22, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            background: rgba(249, 115, 22, 0.1);
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            border-radius: 20px;
+            color: #EA580C;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn.active {
+            background: rgba(249, 115, 22, 0.25);
+            border-color: rgba(249, 115, 22, 0.5);
+        }
+
+        .filter-btn:hover {
+            border-color: rgba(249, 115, 22, 0.5);
+        }
+
+        .suggestions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .suggestion-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(230, 215, 200, 0.6);
+            border-radius: 16px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(220, 200, 180, 0.05);
+        }
+
+        .suggestion-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.05), rgba(234, 88, 12, 0.03));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .suggestion-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(249, 115, 22, 0.4);
+            box-shadow: 0 15px 40px rgba(220, 200, 180, 0.12);
+        }
+
+        .suggestion-card:hover::before {
+            opacity: 1;
+        }
+
+        .suggestion-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .suggestion-tag {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.15);
+            color: #EA580C;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .suggestion-card h3 {
+            margin: 0 0 12px;
+            color: #2D2522;
+            font-size: 1.1rem;
+        }
+
+        .suggestion-card p {
+            color: #5C4D46;
+            margin: 0 0 16px;
+            line-height: 1.6;
+        }
+
+        .suggestion-engagement {
+            display: flex;
+            gap: 16px;
+            font-size: 0.9rem;
+            color: #8C7B72;
+            padding-top: 16px;
+            border-top: 1px solid rgba(230, 215, 200, 0.3);
+        }
+
+        .engagement-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, #F97316, #EA580C);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(234, 88, 12, 0.25);
+        }
+
+        .input-section {
+            background: #FFFFFF;
+            border: 1px solid rgba(230, 215, 200, 0.6);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+
+        .input-section h2 {
+            color: #2D2522;
+            margin: 0 0 20px;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-field label {
+            color: #EA580C;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .input-field input,
+        .input-field select {
+            background: #FFFDFB;
+            border: 1px solid rgba(230, 215, 200, 0.6);
+            border-radius: 10px;
+            padding: 12px;
+            color: #2D2522;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .input-field input::placeholder {
+            color: #8C7B72;
+        }
+
+        .generate-suggestions-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #F97316, #EA580C);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .generate-suggestions-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(234, 88, 12, 0.25);
+        }
+
+@media(max-width: 768px) {
+            .suggestions-header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+
+            .suggestions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .suggestions-container {
+                padding: 20px 16px;
+            }
+            
+            .suggestions-header {
+                padding: 18px 16px;
+            }
+            
+            .suggestions-header h1 {
+                font-size: 1.4rem;
+            }
+            
+            .back-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+            
+            .input-section {
+                padding: 20px 16px;
+            }
+            
+            .input-section h2 {
+                font-size: 1.2rem;
+            }
+            
+            .input-field input,
+            .input-field select {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            
+            .generate-suggestions-btn {
+                padding: 12px;
+                font-size: 0.95rem;
+            }
+            
+            .filters {
+                gap: 8px;
+            }
+            
+            .filter-btn {
+                padding: 8px 14px;
+                font-size: 0.82rem;
+            }
+            
+            .suggestions-grid {
+                gap: 16px;
+            }
+            
+            .suggestion-card {
+                padding: 18px 16px;
+            }
+            
+            .suggestion-card h3 {
+                font-size: 1rem;
+            }
+            
+            .suggestion-card p {
+                font-size: 0.9rem;
+            }
+            
+            .suggestion-engagement {
+                font-size: 0.82rem;
+                gap: 12px;
+            }
+            
+            .view-btn {
+                padding: 8px 14px;
+                font-size: 0.82rem;
+            }
+        }
+        
+        @media(max-width: 360px) {
+            .suggestions-container {
+                padding: 16px 12px;
+            }
+            
+            .suggestions-header {
+                padding: 14px 12px;
+            }
+            
+            .suggestions-header h1 {
+                font-size: 1.15rem;
+            }
+            
+            .input-section {
+                padding: 16px 12px;
+            }
+            
+            .suggestion-card {
+                padding: 14px 12px;
+            }
+            
+            .suggestion-card h3 {
+                font-size: 0.9rem;
+            }
+            
+            .suggestion-card p {
+                font-size: 0.82rem;
+            }
+            
+            .filter-btn {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="suggestions-container">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>AI Post Suggestions</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="suggestions.html" class="nav-link">🚀 Suggestions</a>
+            <a href="templates.html" class="nav-link">📋 Templates</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+            <a href="profile.html" class="nav-link">👤 Profile</a>
+            <a href="settings.html" class="nav-link">⚙️ Settings</a>
+            <div class="nav-dropdown">
+                <button type="button" class="nav-link dropdown-toggle" onclick="toggleDropdown()">➕ More Tools</button>
+                <div id="moreToolsMenu" class="dropdown-menu">
+                    <a class="dropdown-item" href="ideas.html">Daily Ideas</a>
+                    <a class="dropdown-item" href="batch.html">Batch Content</a>
+                    <a class="dropdown-item" href="repurpose.html">Repurpose</a>
+                    <a class="dropdown-item" href="multiformat.html">Cross-platform Reformat</a>
+                    <a class="dropdown-item" href="voice.html">Voice Caption</a>
+                    <a class="dropdown-item" href="digest.html">Weekly Digest</a>
+                    <a class="dropdown-item" href="hashtag.html">Hashtag Tracker</a>
+                    <a class="dropdown-item" href="inbox.html">Comment/DM Digest</a>
+                    <a class="dropdown-item" href="burnout.html">Burnout Scheduling</a>
+                    <a class="dropdown-item" href="collab.html">Brand Deal Tracker</a>
+                </div>
+            </div>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="suggestions-header">
+        <h1>🚀 AI Post Suggestions</h1>
+        <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <div class="input-section">
+        <h2>Generate Smart Suggestions</h2>
+        <div class="input-group">
+            <div class="input-field">
+                <label>Industry/Topic</label>
+                <input type="text" id="suggestionTopic" placeholder="e.g., Tech, Fashion, Marketing">
+            </div>
+            <div class="input-field">
+                <label>Platform</label>
+                <select id="suggestionPlatform">
+                    <option>Instagram</option>
+                    <option>LinkedIn</option>
+                    <option>Twitter</option>
+                    <option>TikTok</option>
+                </select>
+            </div>
+        </div>
+        <div class="input-group">
+            <div class="input-field">
+                <label>Post Type</label>
+                <select id="postType">
+                    <option>Educational</option>
+                    <option>Entertaining</option>
+                    <option>Inspirational</option>
+                    <option>Promotional</option>
+                </select>
+            </div>
+            <div class="input-field">
+                <label>Target Audience</label>
+                <input type="text" id="targetAudience" placeholder="e.g., Young professionals">
+            </div>
+        </div>
+        <button class="generate-suggestions-btn" onclick="generateSuggestions()">Generate Suggestions</button>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterSuggestions('all')">All</button>
+        <button class="filter-btn" onclick="filterSuggestions('high-engagement')">🔥 High Engagement</button>
+        <button class="filter-btn" onclick="filterSuggestions('trending')">📈 Trending</button>
+        <button class="filter-btn" onclick="filterSuggestions('viral')">⭐ Viral Potential</button>
+    </div>
+
+    <div class="suggestions-grid" id="suggestionsGrid">
+        <!-- Suggestions will be populated here -->
+    </div>
+
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="footer-left">
+            <h3>🤖 Trendora: AI Agent Manager</h3>
+            <p>
+                AI-powered social media automation platform
+                for content creation, scheduling and analytics.
+            </p>
+        </div>
+
+        <div class="footer-center">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </div>
+
+        <div class="footer-right">
+            <p>Made by Ishita</p>
+            <p>2026 © All Rights Reserved</p>
+        </div>
+    </footer>
+</div>
+
+<script>
+const defaultSuggestions = [
+    {
+        id: 1,
+        title: "Behind-the-Scenes Authenticity",
+        description: "Share genuine moments from your work process. Audiences love seeing the real you behind the brand.",
+        tag: "Trending",
+        engagement: "High",
+        reach: "8.5K",
+        saves: "2.3K",
+        comments: "450",
+        category: "trending"
+    },
+    {
+        id: 2,
+        title: "Interactive Polls & Questions",
+        description: "Ask your audience directly about their preferences or opinions. Boost engagement with interactive content.",
+        tag: "Engagement",
+        engagement: "Very High",
+        reach: "12K",
+        saves: "3.8K",
+        comments: "890",
+        category: "high-engagement"
+    },
+    {
+        id: 3,
+        title: "User-Generated Content Showcase",
+        description: "Feature content created by your followers. Build community and increase loyalty through user features.",
+        tag: "Community",
+        engagement: "High",
+        reach: "9.2K",
+        saves: "2.1K",
+        comments: "567",
+        category: "high-engagement"
+    },
+    {
+        id: 4,
+        title: "Educational Series (Carousel)",
+        description: "Create a multi-slide educational post teaching your audience something valuable related to your niche.",
+        tag: "Educational",
+        engagement: "High",
+        reach: "7.8K",
+        saves: "4.2K",
+        comments: "234",
+        category: "trending"
+    },
+    {
+        id: 5,
+        title: "Trending Audio with Hook",
+        description: "Use viral audio clips with strong visual hooks to catch attention in first 3 seconds. Perfect for reels.",
+        tag: "Viral",
+        engagement: "Extreme",
+        reach: "25K",
+        saves: "5.6K",
+        comments: "1.2K",
+        category: "viral"
+    },
+    {
+        id: 6,
+        title: "Before & After Transformation",
+        description: "Show dramatic results or progress. These posts have high emotional impact and strong engagement rates.",
+        tag: "Conversion",
+        engagement: "Very High",
+        reach: "15K",
+        saves: "6.1K",
+        comments: "945",
+        category: "high-engagement"
+    },
+    {
+        id: 7,
+        title: "Controversial Hot Take",
+        description: "Share an unpopular but well-reasoned opinion related to your industry. Spark meaningful discussions.",
+        tag: "Discussion",
+        engagement: "High",
+        reach: "10K",
+        saves: "1.8K",
+        comments: "672",
+        category: "trending"
+    },
+    {
+        id: 8,
+        title: "Collaborate with Influencers",
+        description: "Partner with micro-influencers in your niche for authentic collaborations and expanded reach.",
+        tag: "Partnership",
+        engagement: "High",
+        reach: "18K",
+        saves: "2.9K",
+        comments: "523",
+        category: "viral"
+    }
+];
+
+let currentSuggestions = defaultSuggestions;
+
+function displaySuggestions(suggestions) {
+    currentSuggestions = suggestions;
+    const grid = document.getElementById('suggestionsGrid');
+    grid.innerHTML = '';
+
+    if (!suggestions || suggestions.length === 0) {
+        grid.innerHTML = '<p style="opacity:.85; color:#5C4D46;">No suggestions match this filter. Try generating new ideas.</p>';
+        return;
+    }
+
+    suggestions.forEach(suggestion => {
+        const card = document.createElement('div');
+        card.className = 'suggestion-card';
+        card.innerHTML = `
+            <div class="suggestion-content">
+                <span class="suggestion-tag">${suggestion.tag}</span>
+                <h3>${suggestion.title}</h3>
+                <p>${suggestion.description}</p>
+                <div class="suggestion-engagement">
+                    <div class="engagement-stat">💬 ${suggestion.comments}</div>
+                    <div class="engagement-stat">📊 ${suggestion.reach}</div>
+                    <div class="engagement-stat">💾 ${suggestion.saves}</div>
+                </div>
+                <button class="view-btn" onclick="viewSuggestion(${suggestion.id})">Use This Idea</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function filterSuggestions(category) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    if (category === 'all') {
+        displaySuggestions(currentSuggestions);
+    } else {
+        const filtered = currentSuggestions.filter(s => s.category === category);
+        displaySuggestions(filtered);
+    }
+}
+
+function generateSuggestions() {
+    const topic = document.getElementById('suggestionTopic').value.trim();
+    const platform = document.getElementById('suggestionPlatform').value;
+    const type = document.getElementById('postType').value;
+    
+    if (!topic) {
+        alert('Please enter a topic!');
+        return;
+    }
+
+    const displayTopic = topic.charAt(0).toUpperCase() + topic.slice(1);
+    const hashtag = '#' + topic.replace(/[^\w\s]/g, '').split(/\s+/).filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
+
+    const typeAngle = {
+        Educational: {
+            tag: 'Educational',
+            category: 'trending',
+            reach: '7.8K',
+            saves: '4.2K',
+            comments: '234',
+            ideas: [
+                `Break down the fundamentals of ${displayTopic} into a 5-slide carousel your audience can save and share.`,
+                `Explain a common ${displayTopic} mistake and show the corrected step-by-step approach.`,
+                `Create a quick comparison post: "X vs Y" inside ${displayTopic} so followers can pick what fits them.`
+            ]
+        },
+        Entertaining: {
+            tag: 'Entertaining',
+            category: 'viral',
+            reach: '25K',
+            saves: '5.6K',
+            comments: '1.2K',
+            ideas: [
+                `Turn a funny real-life ${displayTopic} moment into a short, fast-paced reel with trending audio.`,
+                `Post a "POV" style clip that exaggerates a relatable ${displayTopic} struggle.`,
+                `Run a lighthearted caption challenge about ${displayTopic} and invite followers to add their own.`
+            ]
+        },
+        Inspirational: {
+            tag: 'Inspirational',
+            category: 'high-engagement',
+            reach: '12K',
+            saves: '3.8K',
+            comments: '890',
+            ideas: [
+                `Share a personal lesson you learned while growing in ${displayTopic} and the turning point that changed your approach.`,
+                `Create a "before and after" post showing your progress with ${displayTopic} and the mindset shift behind it.`,
+                `Write a motivational reminder for people just starting out in ${displayTopic}.`
+            ]
+        },
+        Promotional: {
+            tag: 'Promotional',
+            category: 'high-engagement',
+            reach: '9.2K',
+            saves: '2.1K',
+            comments: '567',
+            ideas: [
+                `Craft a soft-sell post that shows how your ${displayTopic} offer solves a specific pain point.`,
+                `Announce a limited-time deal or launch tied to ${displayTopic} with a clear call-to-action.`,
+                `Feature a quick client/customer success story related to ${displayTopic} and link to your service.`
+            ]
+        }
+    };
+
+    const angle = typeAngle[type] || typeAngle.Educational;
+    const hooks = [
+        `3 quick ways to get started with ${displayTopic} today`,
+        `What nobody tells you about ${displayTopic}`,
+        `The exact ${displayTopic} routine I swear by`
+    ];
+
+    const generated = angle.ideas.map((idea, index) => ({
+        id: Date.now() + index,
+        title: hooks[index] || `${type} post idea for ${displayTopic}`,
+        description: idea,
+        tag: angle.tag,
+        engagement: index === 0 ? 'High' : 'Very High',
+        reach: angle.reach,
+        saves: angle.saves,
+        comments: angle.comments,
+        category: angle.category,
+        platform: platform,
+        topic: displayTopic,
+        hashtag: hashtag
+    }));
+
+    displaySuggestions(generated);
+}
+
+function viewSuggestion(id) {
+    const suggestion = currentSuggestions.find(s => s.id === id);
+    if (suggestion) {
+        localStorage.setItem('selectedSuggestion', JSON.stringify(suggestion));
+    }
+    window.location.href = 'dashboard.html';
+}
+
+// Initial display
+displaySuggestions(defaultSuggestions);
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Competitor & Viral Hook Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+    .radar-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+        margin-top: 24px;
+    }
+    .competitor-card {
+        background: #1e293b;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 16px;
+        padding: 24px;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .competitor-card:hover {
+        transform: translateY(-4px);
+        border-color: #6366f1;
+    }
+    .comp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+    .comp-badge {
+        background: rgba(99, 102, 241, 0.2);
+        color: #818cf8;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    .hook-box {
+        background: rgba(15, 23, 42, 0.6);
+        border-left: 4px solid #6366f1;
+        padding: 12px;
+        border-radius: 6px;
+        margin-top: 12px;
+        font-size: 0.9rem;
+        color: #e2e8f0;
+    }
+</style>
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>Competitor & Hook Radar</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="carousel.html" class="nav-link">🎨 Carousel</a>
+            <a href="radar.html" class="nav-link active">📡 Radar</a>
+            <a href="schedule.html" class="nav-link">📅 Schedule</a>
+            <a href="analytics.html" class="nav-link">📊 Analytics</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Market Intelligence</p>
+            <h2>AI Competitor Benchmark & Viral Hook Radar</h2>
+            <p>Track top niche competitors, decode viral hooks, and steal winning content frameworks.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Monitored Handles</span>
+                <strong id="radarCount">3 Accounts</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Competitor Form -->
+    <div class="content-card" style="margin-top: 24px;">
+        <h3>➕ Add Competitor Handle to Radar</h3>
+        <form id="addCompForm" onsubmit="handleAddCompetitor(event)" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
+            <input type="text" id="compName" placeholder="Account / Brand Name" required style="flex:1; min-width:180px; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+            <input type="text" id="compHandle" placeholder="@handle" required style="flex:1; min-width:140px; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+            <select id="compPlatform" style="padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                <option value="Instagram">Instagram</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Twitter / X">Twitter / X</option>
+                <option value="YouTube">YouTube</option>
+            </select>
+            <input type="text" id="compFollowers" placeholder="Followers (e.g. 50K)" style="width:130px; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+            <button type="submit" class="action-btn primary">📡 Track Account</button>
+        </form>
+    </div>
+
+    <!-- Trend-to-Content Engine Section -->
+    <div class="content-card" style="margin-top:24px; border:1px solid rgba(249,115,22,0.4); background:linear-gradient(135deg, rgba(30,41,59,0.9) 0%, rgba(67,20,7,0.8) 100%);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+                <h3 style="color:#f97316; margin:0;">🔥 Trend-to-Content Engine</h3>
+                <p style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;">Pull trending audio, viral topics & auto-suggest content angles mapped to your niche.</p>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <input type="text" id="trendNicheInput" value="Tech & AI" style="padding:8px 12px; border-radius:8px; background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,0.15);" placeholder="Enter your niche...">
+                <button onclick="fetchTrendAngles()" class="action-btn primary" style="background:#f97316;">⚡ Fetch Trend Angles</button>
+            </div>
+        </div>
+
+        <div id="trendAnglesContainer" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:20px;">
+            <div style="background:rgba(15,23,42,0.7); border:1px solid rgba(249,115,22,0.3); border-radius:12px; padding:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:0.75rem; color:#f97316; font-weight:700;">VIRAL SCORE: 98/100 🔥</span>
+                    <span style="font-size:0.75rem; color:#818cf8;">Trending Audio</span>
+                </div>
+                <h4 style="color:#fff; margin:8px 0;">AI Agent Automations</h4>
+                <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:8px;"><strong>Suggested Angle:</strong> Show 3 real-world tasks AI handles in 5 seconds.</p>
+                <div style="font-size:0.8rem; color:#94a3b8;">🎵 Synthwave Cyberpunk Beat (140k Reels)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Competitors Grid -->
+    <div id="radarGrid" class="radar-grid">
+        <!-- Rendered dynamically -->
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    async function loadRadarCompetitors() {
+        try {
+            const res = await fetch('/api/competitors');
+            const data = await res.json();
+            const grid = document.getElementById('radarGrid');
+            grid.innerHTML = '';
+
+            if (data && data.length > 0) {
+                document.getElementById('radarCount').innerText = `${data.length} Accounts`;
+                data.forEach(comp => {
+                    const card = document.createElement('div');
+                    card.className = 'competitor-card';
+                    card.innerHTML = `
+                        <div class="comp-header">
+                            <div>
+                                <h3 style="margin:0; font-size:1.15rem; color:#fff;">${comp.name}</h3>
+                                <span style="font-size:0.85rem; color:#94a3b8;">${comp.handle}</span>
+                            </div>
+                            <span class="comp-badge">${comp.platform}</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:12px; color:#cbd5e1;">
+                            <span>Followers: <strong>${comp.followers}</strong></span>
+                            <span>Avg Eng: <strong style="color:#10b981;">${comp.avg_engagement}</strong></span>
+                        </div>
+                        <div style="font-size:0.85rem; color:#94a3b8; font-weight:600;">🔥 Top Viral Hook:</div>
+                        <div class="hook-box">"${comp.top_hook}"</div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+                            <span style="font-size:0.8rem; color:#818cf8; font-weight:600;">Strategy Score: ${comp.strategy_score}/100</span>
+                            <button onclick="deleteRadarCompetitor(${comp.id})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.85rem;">🗑️ Delete</button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        } catch (err) {
+            console.error('Error loading competitors:', err);
+        }
+    }
+
+    async function handleAddCompetitor(e) {
+        e.preventDefault();
+        const name = document.getElementById('compName').value;
+        const handle = document.getElementById('compHandle').value;
+        const platform = document.getElementById('compPlatform').value;
+        const followers = document.getElementById('compFollowers').value || '25K';
+
+        try {
+            await fetch('/api/add_competitor', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, handle, platform, followers })
+            });
+            document.getElementById('addCompForm').reset();
+            loadRadarCompetitors();
+        } catch (err) {
+            console.error('Error adding competitor:', err);
+        }
+    }
+
+    async function deleteRadarCompetitor(id) {
+        if (!confirm('Are you sure you want to remove this account from radar?')) return;
+        try {
+            await fetch(`/api/delete_competitor/${id}`, { method: 'DELETE' });
+            loadRadarCompetitors();
+        } catch (err) {
+            console.error('Error deleting competitor:', err);
+        }
+    }
+
+    window.onload = function() {
+        loadRadarCompetitors();
+        fetchTrendAngles();
+    };
+
+    async function fetchTrendAngles() {
+        const niche = document.getElementById('trendNicheInput').value || 'Tech & AI';
+        try {
+            const res = await fetch('/api/trend_to_content', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ niche })
+            });
+            const data = await res.json();
+            if (data.trends) {
+                const container = document.getElementById('trendAnglesContainer');
+                container.innerHTML = '';
+                data.trends.forEach(item => {
+                    const div = document.createElement('div');
+                    div.style.cssText = 'background:rgba(15,23,42,0.7); border:1px solid rgba(249,115,22,0.3); border-radius:12px; padding:16px;';
+                    div.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-size:0.75rem; color:#f97316; font-weight:700;">VIRAL SCORE: ${item.viral_score}</span>
+                            <span style="font-size:0.75rem; color:#818cf8;">Trending Audio</span>
+                        </div>
+                        <h4 style="color:#fff; margin:8px 0;">${item.trend_name}</h4>
+                        <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:8px;"><strong>Suggested Angle:</strong> ${item.suggested_angle}</p>
+                        <div style="font-size:0.8rem; color:#94a3b8; margin-bottom:8px;">🎵 ${item.audio_track}</div>
+                        <div style="font-size:0.75rem; color:#818cf8;">${(item.hashtags || []).join(' ')}</div>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+        } catch (err) {
+            console.error('Error fetching trend angles:', err);
+        }
+    }
+</script>
+</body>
+</html>

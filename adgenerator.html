@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Digital Marketing & Ad Generator — Trendora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+    .ad-layout {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 24px;
+        margin-top: 24px;
+    }
+    @media (max-width: 900px) {
+        .ad-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+    .ad-card {
+        background: rgba(30, 41, 59, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 16px;
+        transition: all 0.25s ease;
+    }
+    .ad-card:hover {
+        border-color: #f97316;
+        box-shadow: 0 12px 30px rgba(249, 115, 22, 0.2);
+    }
+    .badge-tag {
+        background: rgba(249, 115, 22, 0.15);
+        color: #f97316;
+        border: 1px solid rgba(249, 115, 22, 0.3);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-block;
+        margin-right: 8px;
+        margin-bottom: 8px;
+    }
+</style>
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>AI Digital Marketing & Ad Generator</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="adgenerator.html" class="nav-link active">📢 Ad Copy Generator</a>
+            <a href="upload.html" class="nav-link">📸 Scanner</a>
+            <a href="analytics.html" class="nav-link">📊 Analytics</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Easy Ad Creator</p>
+            <h2>Create High-Sales Ads & Target the Right Audience</h2>
+            <p>Type your product name and who you want to reach. AI instantly writes catchy ad titles, persuasive post text, call buttons, and easy targeting tips!</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Ad Creator Engine</span>
+                <strong style="color:#f97316;">Ready ⚡</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-layout">
+        <!-- Campaign Setup Form -->
+        <div class="content-card">
+            <h3>🎯 Quick Ad Setup</h3>
+            <p class="card-desc">Enter your product details and target customers to generate easy ads.</p>
+
+            <div class="form-group-stack" style="display:flex; flex-direction:column; gap:14px; margin-top:16px;">
+                <label style="font-size:0.88rem; color:#94a3b8; font-weight:600;">Product or Service Name</label>
+                <input type="text" id="adProduct" value="AI Social Media Tool" placeholder="e.g. Online Shoes, Fitness Coaching, App">
+
+                <label style="font-size:0.88rem; color:#94a3b8; font-weight:600;">Who Do You Want to Sell To?</label>
+                <input type="text" id="adAudience" value="Small Business Owners & Creators" placeholder="e.g. Students, Gym Lovers, Parents">
+
+                <label style="font-size:0.88rem; color:#94a3b8; font-weight:600;">What is Your Ad Goal?</label>
+                <select id="adGoal">
+                    <option value="Lead Generation">Get New Customer Leads & Signups</option>
+                    <option value="Direct Sales">Get Direct Online Sales</option>
+                    <option value="Brand Awareness">Spread Word & Get Views</option>
+                </select>
+
+                <label style="font-size:0.88rem; color:#94a3b8; font-weight:600;">Ad Tone / Writing Style</label>
+                <select id="adTone">
+                    <option value="Urgency">Exciting & Urgent (Limited Offer)</option>
+                    <option value="Professional">Friendly & Professional</option>
+                    <option value="High Energy">Fun & High Energy</option>
+                </select>
+
+                <button onclick="handleGenerateAds()" class="action-btn primary" style="width:100%; margin-top:10px;">✨ Generate Easy Ad Copy</button>
+            </div>
+        </div>
+
+        <!-- Generated Ad Results -->
+        <div class="content-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3>📢 Generated Ad Copies & Campaign Angles</h3>
+                <span id="adStatus" style="font-size:0.85rem; color:#94a3b8;">Click generate to start</span>
+            </div>
+
+            <div id="adResultsContainer" style="display:none;">
+                <!-- Optimization Score Pill -->
+                <div style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); padding:14px; border-radius:12px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <div style="font-size:0.8rem; color:#10b981; font-weight:700; text-transform:uppercase;">Optimization Score</div>
+                        <div id="adScoreText" style="font-weight:700; color:#fff; font-size:1.1rem;">96/100 (Optimized for conversions)</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:0.8rem; color:#94a3b8;">Est. Click-Through Rate</div>
+                        <strong id="adCtrText" style="color:#f97316; font-size:1.1rem;">4.85%</strong>
+                    </div>
+                </div>
+
+                <!-- Headlines -->
+                <h4 style="color:#fff; margin-bottom:10px;">🔥 Ad Headlines (Click to copy)</h4>
+                <div id="headlinesList" style="margin-bottom:20px;"></div>
+
+                <!-- Primary Text Copy -->
+                <h4 style="color:#fff; margin-bottom:10px;">💬 Primary Ad Copy Variations</h4>
+                <div id="primaryTextList" style="margin-bottom:20px;"></div>
+
+                <!-- Target Audience Interests -->
+                <h4 style="color:#fff; margin-bottom:10px;">🎯 Recommended Meta/LinkedIn Ad Targeting Interests</h4>
+                <div id="targetingBox" style="margin-bottom:16px;"></div>
+
+                <!-- CTA Button -->
+                <div style="background:rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.3); padding:14px; border-radius:12px; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="color:#c7d2fe;">Recommended Ad Button CTA:</span>
+                    <strong id="ctaBtnText" style="background:#6366f1; color:#fff; padding:6px 14px; border-radius:8px;">Sign Up Now</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    async function handleGenerateAds() {
+        const product = document.getElementById('adProduct').value.trim();
+        const audience = document.getElementById('adAudience').value.trim();
+        const goal = document.getElementById('adGoal').value;
+        const tone = document.getElementById('adTone').value;
+
+        if (!product || !audience) {
+            alert('Please fill in product name and target audience.');
+            return;
+        }
+
+        document.getElementById('adStatus').innerText = '⚡ AI Generating Ad Copy...';
+
+        try {
+            const res = await fetch('/api/generate_ad_copy', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product, audience, goal, tone })
+            });
+            const data = await res.json();
+            renderAdResults(data);
+        } catch (err) {
+            console.error('Error generating ad copy:', err);
+            document.getElementById('adStatus').innerText = '❌ Failed to generate';
+        }
+    }
+
+    function renderAdResults(data) {
+        document.getElementById('adStatus').innerText = '✅ Generation Complete!';
+        document.getElementById('adScoreText').innerText = data.ad_score || '96/100';
+        document.getElementById('adCtrText').innerText = data.estimated_ctr || '4.85%';
+
+        // Headlines
+        const headlinesList = document.getElementById('headlinesList');
+        headlinesList.innerHTML = '';
+        data.headlines.forEach((h, i) => {
+            const card = document.createElement('div');
+            card.className = 'ad-card';
+            card.style.cursor = 'pointer';
+            card.innerHTML = `<div style="font-size:0.8rem; color:#f97316; font-weight:700;">Headline 0${i+1}</div><div style="color:#fff; font-size:1.05rem; font-weight:600; margin-top:4px;">"${h}"</div>`;
+            card.onclick = () => {
+                navigator.clipboard.writeText(h);
+                alert('📋 Headline copied to clipboard!');
+            };
+            headlinesList.appendChild(card);
+        });
+
+        // Primary Texts
+        const primaryTextList = document.getElementById('primaryTextList');
+        primaryTextList.innerHTML = '';
+        data.primary_texts.forEach((txt, i) => {
+            const card = document.createElement('div');
+            card.className = 'ad-card';
+            card.style.cursor = 'pointer';
+            card.innerHTML = `<div style="font-size:0.8rem; color:#818cf8; font-weight:700;">Copy Angle 0${i+1}</div><div style="color:#f8fafc; font-size:0.95rem; line-height:1.6; margin-top:6px;">${txt}</div>`;
+            card.onclick = () => {
+                navigator.clipboard.writeText(txt);
+                alert('📋 Primary ad copy copied to clipboard!');
+            };
+            primaryTextList.appendChild(card);
+        });
+
+        // Targeting
+        const targetingBox = document.getElementById('targetingBox');
+        targetingBox.innerHTML = '';
+        data.targeting_suggestions.forEach(interest => {
+            const tag = document.createElement('span');
+            tag.className = 'badge-tag';
+            tag.innerText = `+ ${interest}`;
+            targetingBox.appendChild(tag);
+        });
+
+        document.getElementById('ctaBtnText').innerText = data.cta_button || 'Learn More';
+        document.getElementById('adResultsContainer').style.display = 'block';
+    }
+</script>
+</body>
+</html>

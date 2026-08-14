@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .profile-shell {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px 48px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 36px;
+            gap: 18px;
+        }
+
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            max-width: 1000px;
+        }
+
+        .profile-details-column {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .profile-details-column input,
+        .profile-details-column textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(230, 215, 200, 0.6);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .button-row .profile-btn,
+        .button-row .secondary-btn {
+            width: auto;
+            margin-top: 0;
+        }
+
+        .profile-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(230, 215, 200, 0.6);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 15px 40px rgba(220, 200, 180, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 3px solid rgba(249, 115, 22, 0.3);
+        }
+
+        .profile-card h2 {
+            color: #2D2522;
+            margin: 0 0 8px;
+            font-size: 1.5rem;
+        }
+
+        .profile-role {
+            color: #EA580C;
+            margin: 0 0 24px;
+            font-weight: 500;
+        }
+
+        .profile-details {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .profile-details p {
+            color: #5C4D46;
+            margin: 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(230, 215, 200, 0.3);
+        }
+
+        .profile-details strong {
+            color: #2D2522;
+        }
+
+        .profile-btn {
+            background: linear-gradient(135deg, #F97316, #EA580C);
+            border: none;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(234, 88, 12, 0.25);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: #FFFDFB;
+            border: 1px solid rgba(230, 215, 200, 0.5);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            color: #EA580C;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: #8C7B72;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        .info-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(230, 215, 200, 0.6);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 15px 40px rgba(220, 200, 180, 0.08);
+        }
+
+        .info-card h3 {
+            color: #2D2522;
+            margin: 0 0 20px;
+            font-size: 1.2rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(230, 215, 200, 0.3);
+            color: #5C4D46;
+        }
+
+        .info-item label {
+            font-weight: 500;
+        }
+
+        .info-item value {
+            color: #EA580C;
+        }
+
+        @media(max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .profile-shell {
+                padding: 20px 16px 32px;
+            }
+            
+            .dashboard-header {
+                padding: 16px;
+                gap: 14px;
+            }
+            
+            .dashboard-header h1 {
+                font-size: 1.3rem !important;
+            }
+            
+            .profile-card {
+                padding: 20px 16px;
+            }
+            
+            .profile-avatar {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .profile-card h2 {
+                font-size: 1.2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            
+            .stat-number {
+                font-size: 1.3rem;
+            }
+            
+            .info-card {
+                padding: 20px 16px;
+            }
+            
+            .info-card h3 {
+                font-size: 1rem;
+            }
+            
+            .info-item {
+                flex-direction: column;
+                gap: 4px;
+                padding: 12px 0;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media(max-width: 360px) {
+            .profile-shell {
+                padding: 16px 12px 24px;
+            }
+            
+            .profile-card {
+                padding: 16px 12px;
+            }
+            
+            .profile-avatar {
+                width: 72px;
+                height: 72px;
+                border-radius: 16px;
+            }
+            
+            .profile-card h2 {
+                font-size: 1rem;
+            }
+            
+            .profile-role {
+                font-size: 0.85rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            
+            .stat-box {
+                padding: 12px 8px;
+            }
+            
+            .stat-number {
+                font-size: 1.1rem;
+            }
+            
+            .stat-label {
+                font-size: 0.75rem;
+            }
+            
+            .info-item {
+                font-size: 0.82rem;
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="profile-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1 style="margin: 0; color: #2D2522; font-size: 1.8rem;">My Profile</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="suggestions.html" class="nav-link">🚀 Suggestions</a>
+            <a href="templates.html" class="nav-link">📋 Templates</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+            <a href="profile.html" class="nav-link">👤 Profile</a>
+            <a href="settings.html" class="nav-link">⚙️ Settings</a>
+            <div class="nav-dropdown">
+                <button type="button" class="nav-link dropdown-toggle" onclick="toggleDropdown()">➕ More Tools</button>
+                <div id="moreToolsMenu" class="dropdown-menu">
+                    <a class="dropdown-item" href="ideas.html">Daily Ideas</a>
+                    <a class="dropdown-item" href="batch.html">Batch Content</a>
+                    <a class="dropdown-item" href="repurpose.html">Repurpose</a>
+                    <a class="dropdown-item" href="multiformat.html">Cross-platform Reformat</a>
+                    <a class="dropdown-item" href="voice.html">Voice Caption</a>
+                    <a class="dropdown-item" href="digest.html">Weekly Digest</a>
+                    <a class="dropdown-item" href="hashtag.html">Hashtag Tracker</a>
+                    <a class="dropdown-item" href="inbox.html">Comment/DM Digest</a>
+                    <a class="dropdown-item" href="burnout.html">Burnout Scheduling</a>
+                    <a class="dropdown-item" href="collab.html">Brand Deal Tracker</a>
+                </div>
+            </div>
+        </nav>
+        <a href="#" class="profile-btn" onclick="logoutUser(event)">Logout</a>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-card">
+            <img src="https://ui-avatars.com/api/?name=User&background=F97316&color=fff&size=150" alt="Profile Picture" class="profile-avatar" id="profileAvatar">
+            <h2 id="profileName">Loading…</h2>
+            <p class="profile-role" id="profileRole">—</p>
+            <button class="profile-btn" type="button" onclick="toggleProfileEdit(true)">Edit Profile</button>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number" id="profilePosts">—</div>
+                    <div class="stat-label">Scheduled Posts</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="profileReach">—</div>
+                    <div class="stat-label">Est. Reach</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="profileDrafts">—</div>
+                    <div class="stat-label">Drafts Ready</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="profileDeals">—</div>
+                    <div class="stat-label">Active Brand Deals</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-details-column">
+        <div class="info-card" id="profileView">
+            <h3>📋 Profile Information</h3>
+            
+            <div class="info-item">
+                <label>Email:</label>
+                <span id="profileEmail">—</span>
+            </div>
+            
+            <div class="info-item">
+                <label>Bio:</label>
+                <span id="profileBio">—</span>
+            </div>
+            
+            <div class="info-item">
+                <label>Niche:</label>
+                <span id="profileNiche">—</span>
+            </div>
+
+            <div class="info-item">
+                <label>Top Channel:</label>
+                <span id="profileChannel">—</span>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 20px;">🔗 Connected Accounts</h3>
+            
+            <div class="info-item">
+                <label>Instagram:</label>
+                <span id="profileInstagram">—</span>
+            </div>
+            
+            <div class="info-item">
+                <label>LinkedIn:</label>
+                <span id="profileLinkedin">—</span>
+            </div>
+            
+            <div class="info-item">
+                <label>Twitter:</label>
+                <span id="profileTwitter">—</span>
+            </div>
+        </div>
+
+        <div class="info-card" id="profileEdit" style="display:none;">
+            <h3>✏️ Edit Profile</h3>
+            <input type="text" id="editName" placeholder="Full name">
+            <textarea id="editBio" rows="3" placeholder="Short bio"></textarea>
+            <input type="text" id="editNiche" placeholder="Your niche (e.g. Lifestyle + AI)">
+            <input type="text" id="editChannel" placeholder="Top channel (e.g. Instagram Reels)">
+            <input type="text" id="editInstagram" placeholder="Instagram handle">
+            <input type="text" id="editLinkedin" placeholder="LinkedIn profile">
+            <input type="text" id="editTwitter" placeholder="Twitter handle">
+            <div class="button-row" style="margin-top: 16px;">
+                <button class="profile-btn" type="button" onclick="saveProfileChanges()">Save Changes</button>
+                <button class="secondary-btn" type="button" onclick="toggleProfileEdit(false)">Cancel</button>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <h3>🤖 Trendora: AI Agent Manager</h3>
+            <p>
+                AI-powered social media automation platform
+                for content creation, scheduling and analytics.
+            </p>
+        </div>
+
+        <div class="footer-center">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </div>
+
+        <div class="footer-right">
+            <p>Made by Ishita</p>
+            <p>2026 © All Rights Reserved</p>
+        </div>
+    </footer>
+</div>
+<script src="script.js"></script>
+<script>verifySessionAndRedirect();</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top left, rgba(249, 115, 22, 0.08), transparent 30%),
+                linear-gradient(180deg, #FCF9F2 0%, #F5EFEB 100%);
+    color: #2D2522;
+}
+
+/* Container */
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Login Box */
+.login-box {
+    width: 400px;
+    max-width: 100%;
+    background: #FFFFFF;
+    padding: 35px;
+    border-radius: 30px;
+    text-align: center;
+    border: 1px solid rgba(230, 215, 200, 0.6);
+    box-shadow: 0 15px 40px rgba(220, 200, 180, 0.15);
+}
+
+/* Logo */
+.logo {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+/* Heading */
+.login-box h1 {
+    color: #EA580C;
+    margin-bottom: 10px;
+    font-size: clamp(1.4rem, 4vw + 0.8rem, 2.2rem);
+}
+
+/* Subtitle */
+.subtitle {
+    color: #8C7B72;
+    margin-bottom: 25px;
+    font-size: clamp(0.85rem, 1.5vw + 0.5rem, 1rem);
+}
+
+/* Inputs */
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 2px solid #EFEBDE;
+    border-radius: 15px;
+    outline: none;
+    font-size: 16px;
+    background: #FFFDFB;
+    color: #2D2522;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.login-box input::placeholder {
+    color: #8C7B72;
+}
+
+.login-box input:focus {
+    border-color: #EA580C;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+/* Button */
+.login-box button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #F97316, #EA580C);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(234, 88, 12, 0.25);
+}
+
+/* Signup Text */
+.signup-text {
+    margin-top: 20px;
+    color: #8C7B72;
+}
+
+.signup-text a {
+    color: #EA580C;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .login-box {
+        width: 100%;
+        padding: 25px;
+    }
+}
+
+@media (max-width: 400px) {
+    .container {
+        padding: 12px;
+    }
+    
+    .login-box {
+        padding: 20px 18px;
+        border-radius: 24px;
+    }
+    
+    .logo {
+        font-size: 48px;
+        margin-bottom: 8px;
+    }
+    
+    .login-box h1 {
+        font-size: 1.4rem;
+        margin-bottom: 6px;
+    }
+    
+    .subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 20px;
+    }
+    
+    .login-box input {
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+    
+    .login-box button {
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 12px;
+    }
+    
+    .signup-text {
+        font-size: 0.85rem;
+        margin-top: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .login-box {
+        padding: 16px 14px;
+        border-radius: 20px;
+    }
+    
+    .logo {
+        font-size: 40px;
+    }
+    
+    .login-box h1 {
+        font-size: 1.2rem;
+    }
+    
+    .login-box input {
+        padding: 10px 12px;
+        font-size: 16px;
+        border-radius: 10px;
+    }
+    
+    .login-box button {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 320px) {
+    .container {
+        padding: 10px;
+    }
+
+    .login-box {
+        padding: 14px 12px;
+        border-radius: 18px;
+    }
+
+    .logo {
+        font-size: 34px;
+        margin-bottom: 6px;
+    }
+
+    .login-box h1 {
+        font-size: 1.05rem;
+    }
+
+    .subtitle {
+        font-size: 0.78rem;
+        margin-bottom: 16px;
+    }
+
+    .login-box input {
+        padding: 9px 10px;
+        font-size: 16px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .login-box button {
+        padding: 9px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    .signup-text {
+        font-size: 0.78rem;
+        margin-top: 14px;
+    }
+}
+
+/* ============================
+   Touch & accessibility states
+   ============================ */
+.login-box button:active {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(234, 88, 12, 0.55);
+    outline-offset: 2px;
+}
+
+/* ============================
+   Safe area support (notched devices)
+   ============================ */
+@supports (padding: env(safe-area-inset-top)) {
+    .container {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+        padding-top: max(20px, env(safe-area-inset-top));
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+}
+
+/* ============================
+   Reduced motion accessibility
+   ============================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .login-box button:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+}

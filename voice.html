@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Voice Studio & Audio Script Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+    .voice-studio-grid {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 24px;
+        margin-top: 24px;
+    }
+    @media (max-width: 900px) {
+        .voice-studio-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    .waveform-box {
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        border: 2px solid rgba(99,102,241,0.3);
+        border-radius: 20px;
+        padding: 24px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+    .waveform-canvas {
+        width: 100%;
+        height: 80px;
+        background: rgba(0,0,0,0.2);
+        border-radius: 12px;
+        margin: 16px 0;
+    }
+    .script-section-card {
+        background: rgba(30, 41, 59, 0.7);
+        border-left: 4px solid #6366f1;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 12px;
+    }
+    .script-section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+    }
+    .time-tag {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #818cf8;
+        background: rgba(99, 102, 241, 0.2);
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+    .audio-cue {
+        font-size: 0.8rem;
+        color: #f59e0b;
+        font-style: italic;
+    }
+</style>
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>AI Voiceover & Script Studio</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="carousel.html" class="nav-link">🎨 Carousel</a>
+            <a href="radar.html" class="nav-link">📡 Radar</a>
+            <a href="schedule.html" class="nav-link">📅 Schedule</a>
+            <a href="analytics.html" class="nav-link">📊 Analytics</a>
+            <a href="voice.html" class="nav-link active">🎙️ Voice Studio</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Audio Production</p>
+            <h2>AI Voice Studio & Audio Script Simulator</h2>
+            <p>Generate timed voiceover scripts with emotion cues and preview audio playback with Web Speech Synthesis.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Audio Engine</span>
+                <strong style="color:#10b981;">WebSpeech Active</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="voice-studio-grid">
+        <!-- Voice Tuner Panel -->
+        <div class="content-card">
+            <h3>🎛️ Voice Persona Tuner</h3>
+            <p class="card-desc">Customize pitch, speed, and vocal tone for speech synthesis.</p>
+
+            <div style="margin-top: 16px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Topic / Hook Idea</label>
+                <input type="text" id="voiceTopic" class="form-control" value="5 Secret Productivity Hacks for Creators" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+            </div>
+
+            <div style="margin-top: 14px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Vocal Tone Persona</label>
+                <select id="voicePersona" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                    <option value="Energetic Creator" selected>🔥 High-Energy Creator (Reels / Shorts)</option>
+                    <option value="Executive Authority">💼 Executive Authority (LinkedIn / Podcast)</option>
+                    <option value="Witty Storyteller">🎭 Witty Storyteller (TikTok / Twitter)</option>
+                    <option value="Calm Educator">🧘 Calm Educator (Longform Tutorial)</option>
+                </select>
+            </div>
+
+            <div style="margin-top: 14px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Target Video Length</label>
+                <select id="voiceDuration" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                    <option value="15s">15 Seconds (Quick Hook)</option>
+                    <option value="30s" selected>30 Seconds (Standard Reel)</option>
+                    <option value="60s">60 Seconds (Deep Dive)</option>
+                </select>
+            </div>
+
+            <div style="margin-top: 14px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Speech Rate: <span id="rateVal">1.0x</span></label>
+                <input type="range" id="speechRate" min="0.7" max="1.5" step="0.1" value="1.0" oninput="document.getElementById('rateVal').innerText=this.value+'x'" style="width:100%;">
+            </div>
+
+            <div style="margin-top: 14px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Voice Pitch: <span id="pitchVal">1.0</span></label>
+                <input type="range" id="speechPitch" min="0.5" max="1.5" step="0.1" value="1.0" oninput="document.getElementById('pitchVal').innerText=this.value" style="width:100%;">
+            </div>
+
+            <button onclick="handleGenerateVoiceScript()" class="action-btn primary" style="width:100%; margin-top:20px;">✨ Generate Timed Script</button>
+        </div>
+
+        <!-- Script & Live Audio Player Studio -->
+        <div class="content-card">
+            <!-- Waveform Player Container -->
+            <div class="waveform-box">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3 style="color:#fff; margin:0;">🎧 Audio Simulator Player</h3>
+                    <span id="playerStatus" style="font-size:0.85rem; color:#94a3b8;">Ready to Play</span>
+                </div>
+
+                <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
+
+                <div style="display:flex; gap:12px; justify-content:center;">
+                    <button class="action-btn primary" onclick="playVoiceover()" style="background:#10b981;">▶ Play Audio Preview</button>
+                    <button class="action-btn secondary" onclick="stopVoiceover()">⏹ Stop</button>
+                    <button class="action-btn secondary" onclick="copyVoiceScript()">📋 Copy Full Script</button>
+                </div>
+            </div>
+
+            <!-- Timed Script Section Cards -->
+            <div style="margin-top:24px;">
+                <h3 style="margin-bottom:16px;">⏱️ Timed Script & Emotion Cues</h3>
+                <div id="scriptSectionsContainer">
+                    <!-- Dynamic Sections -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    let currentVoiceScript = "";
+    let isPlaying = false;
+    let animFrameId = null;
+
+    async function handleGenerateVoiceScript() {
+        const topic = document.getElementById('voiceTopic').value;
+        const tone = document.getElementById('voicePersona').value;
+        const duration = document.getElementById('voiceDuration').value;
+
+        try {
+            const res = await fetch('/api/voice_script', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ topic, tone, duration })
+            });
+            const data = await res.json();
+            if (data.sections) {
+                currentVoiceScript = data.full_script;
+                renderSections(data.sections);
+            }
+        } catch (err) {
+            console.error('Error generating voice script:', err);
+        }
+    }
+
+    function renderSections(sections) {
+        const container = document.getElementById('scriptSectionsContainer');
+        container.innerHTML = '';
+        sections.forEach(sec => {
+            const div = document.createElement('div');
+            div.className = 'script-section-card';
+            div.innerHTML = `
+                <div class="script-section-header">
+                    <div>
+                        <span class="time-tag">${sec.timecode}</span>
+                        <strong style="color:#fff; margin-left:8px;">${sec.type}</strong>
+                    </div>
+                    <span class="audio-cue">${sec.cue}</span>
+                </div>
+                <div style="color:#e2e8f0; font-size:0.95rem; margin-top:8px; line-height:1.5;">"${sec.text}"</div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function playVoiceover() {
+        if (!window.speechSynthesis) {
+            alert('Web Speech Synthesis is not supported in this browser.');
+            return;
+        }
+        if (!currentVoiceScript) {
+            alert('Please generate a voice script first!');
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(currentVoiceScript);
+        utterance.rate = parseFloat(document.getElementById('speechRate').value);
+        utterance.pitch = parseFloat(document.getElementById('speechPitch').value);
+
+        utterance.onstart = () => {
+            isPlaying = true;
+            document.getElementById('playerStatus').innerText = '🔊 Playing Audio...';
+            document.getElementById('playerStatus').style.color = '#10b981';
+            drawWaveform();
+        };
+
+        utterance.onend = () => {
+            stopVoiceover();
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function stopVoiceover() {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        isPlaying = false;
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        document.getElementById('playerStatus').innerText = 'Ready to Play';
+        document.getElementById('playerStatus').style.color = '#94a3b8';
+        clearWaveform();
+    }
+
+    function drawWaveform() {
+        const canvas = document.getElementById('waveformCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+
+        let step = 0;
+        function animate() {
+            if (!isPlaying) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#6366f1';
+
+            const barCount = 36;
+            const barWidth = canvas.width / barCount - 4;
+            for (let i = 0; i < barCount; i++) {
+                const height = Math.sin(step + i * 0.4) * 25 + 30 + Math.random() * 15;
+                const x = i * (barWidth + 4);
+                const y = (canvas.height - height) / 2;
+                ctx.fillRect(x, y, barWidth, height);
+            }
+            step += 0.15;
+            animFrameId = requestAnimationFrame(animate);
+        }
+        animate();
+    }
+
+    function clearWaveform() {
+        const canvas = document.getElementById('waveformCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function copyVoiceScript() {
+        if (!currentVoiceScript) return;
+        navigator.clipboard.writeText(currentVoiceScript);
+        alert('📋 Full Voiceover script copied to clipboard!');
+    }
+
+    window.onload = function() {
+        handleGenerateVoiceScript();
+    };
+</script>
+</body>
+</html>

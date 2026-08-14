@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaign Brief Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>Campaign Brief</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="suggestions.html" class="nav-link">🚀 Suggestions</a>
+            <a href="templates.html" class="nav-link">📋 Templates</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+            <a href="profile.html" class="nav-link">👤 Profile</a>
+            <a href="settings.html" class="nav-link">⚙️ Settings</a>
+            <div class="nav-dropdown">
+                <button type="button" class="nav-link dropdown-toggle" onclick="toggleDropdown()">➕ More Tools</button>
+                <div id="moreToolsMenu" class="dropdown-menu">
+                    <a class="dropdown-item" href="ideas.html">Daily Ideas</a>
+                    <a class="dropdown-item" href="batch.html">Batch Content</a>
+                    <a class="dropdown-item" href="repurpose.html">Repurpose</a>
+                    <a class="dropdown-item" href="multiformat.html">Cross-platform Reformat</a>
+                    <a class="dropdown-item" href="voice.html">Voice Caption</a>
+                    <a class="dropdown-item" href="digest.html">Weekly Digest</a>
+                    <a class="dropdown-item" href="hashtag.html">Hashtag Tracker</a>
+                    <a class="dropdown-item" href="inbox.html">Comment/DM Digest</a>
+                    <a class="dropdown-item" href="burnout.html">Burnout Scheduling</a>
+                    <a class="dropdown-item" href="collab.html">Brand Deal Tracker</a>
+                </div>
+            </div>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Brief Builder</p>
+            <h2>Build a crisp campaign brief</h2>
+            <p>Create client-ready briefs with AI-suggested messaging and structure.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Campaigns</span>
+                <strong>7</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Briefs</span>
+                <strong>24</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Saved</span>
+                <strong>12</strong>
+            </div>
+        </div>
+    </section>
+
+    <main class="dashboard-grid">
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>📋 AI Campaign Brief</h2>
+                <p>Build a quick campaign brief for your team or client.</p>
+            </div>
+            <input type="text" id="briefTitle" placeholder="Campaign name or theme">
+            <input type="text" id="briefAudience" placeholder="Target audience">
+            <select id="briefTone">
+                <option>Friendly</option>
+                <option>Professional</option>
+                <option>Bold</option>
+                <option>Inspiring</option>
+            </select>
+            <textarea id="briefGoal" rows="3" placeholder="Campaign goal or objective"></textarea>
+            <button onclick="generateCampaignBrief()">Generate Brief</button>
+            <textarea id="briefOutput" class="brief-output" rows="5" placeholder="Campaign brief will appear here"></textarea>
+            <button class="secondary-btn" onclick="copyBrief()">Copy Brief</button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <h3>🤖 Trendora: AI Agent Manager</h3>
+            <p>AI-powered social media automation platform for content creation, scheduling and analytics.</p>
+        </div>
+        <div class="footer-center">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </div>
+        <div class="footer-right">
+            <p>Made by Ishita</p>
+            <p>2026 © All Rights Reserved</p>
+        </div>
+    </footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

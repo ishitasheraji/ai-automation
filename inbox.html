@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment / DM Digest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>Comment / DM Digest</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="suggestions.html" class="nav-link">🚀 Suggestions</a>
+            <a href="templates.html" class="nav-link">📋 Templates</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+            <a href="profile.html" class="nav-link">👤 Profile</a>
+            <a href="settings.html" class="nav-link">⚙️ Settings</a>
+            <div class="nav-dropdown">
+                <button type="button" class="nav-link dropdown-toggle" onclick="toggleDropdown()">➕ More Tools</button>
+                <div id="moreToolsMenu" class="dropdown-menu">
+                    <a class="dropdown-item" href="ideas.html">Daily Ideas</a>
+                    <a class="dropdown-item" href="batch.html">Batch Content</a>
+                    <a class="dropdown-item" href="repurpose.html">Repurpose</a>
+                    <a class="dropdown-item" href="multiformat.html">Cross-platform Reformat</a>
+                    <a class="dropdown-item" href="voice.html">Voice Caption</a>
+                    <a class="dropdown-item" href="digest.html">Weekly Digest</a>
+                    <a class="dropdown-item" href="hashtag.html">Hashtag Tracker</a>
+                    <a class="dropdown-item" href="inbox.html">Comment/DM Digest</a>
+                    <a class="dropdown-item" href="burnout.html">Burnout Scheduling</a>
+                    <a class="dropdown-item" href="collab.html">Brand Deal Tracker</a>
+                </div>
+            </div>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Unified inbox</p>
+            <h2>See flagged comments and DMs that need a reply</h2>
+            <p>Save time with AI-drafted responses ready for approval.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Flags</span>
+                <strong>Auto</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Replies</span>
+                <strong>Drafted</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Time</span>
+                <strong>Saved</strong>
+            </div>
+        </div>
+    </section>
+
+    <main class="dashboard-grid">
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>💬 Comment Digest & Reply Suggestions</h2>
+                <p>Paste incoming comments or DMs for instant AI response drafting.</p>
+            </div>
+            <textarea id="inboxInput" rows="6" placeholder="Paste comments or DM snippets here..."></textarea>
+            <button onclick="generateInboxDigest()">Create Reply Suggestions</button>
+            <div id="inboxOutput" class="preview-output">AI reply suggestions will appear here.</div>
+        </section>
+
+        <section class="tool-card" style="border:1px solid rgba(16,185,129,0.4); background:linear-gradient(135deg, rgba(6,78,59,0.7) 0%, rgba(15,23,42,0.9) 100%);">
+            <div class="card-heading">
+                <h2>⚡ Comment-to-DM Auto-Responder Funnel</h2>
+                <p>Auto-reply to post comments & slide interested leads into sales DMs.</p>
+            </div>
+            
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+                <div>
+                    <label style="display:block; font-size:0.8rem; font-weight:600; color:#94a3b8;">Comment Trigger Word (e.g. "GUIDE")</label>
+                    <input type="text" id="dmTriggerWord" value="GUIDE" style="width:100%; padding:8px; border-radius:8px; background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,0.15);">
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.8rem; font-weight:600; color:#94a3b8;">Offer / Lead Magnet Name</label>
+                    <input type="text" id="dmOfferName" value="AI Productivity Checklist" style="width:100%; padding:8px; border-radius:8px; background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,0.15);">
+                </div>
+                <button onclick="handleGenerateDMFunnel()" style="background:#10b981; width:100%; margin-top:6px;">🚀 Build Comment-to-DM Sequence</button>
+            </div>
+
+            <div id="dmFunnelOutput" style="display:none; margin-top:16px; padding:12px; background:rgba(0,0,0,0.4); border-radius:10px; border:1px dashed rgba(16,185,129,0.4);">
+                <div style="font-size:0.8rem; color:#10b981; font-weight:700; margin-bottom:6px;">💬 Auto Comment Reply:</div>
+                <div id="autoCommentText" style="font-size:0.85rem; color:#fff; margin-bottom:12px;">"Awesome! Just slid into your DMs with the AI Productivity Checklist link 📥"</div>
+
+                <div style="font-size:0.8rem; color:#818cf8; font-weight:700; margin-bottom:6px;">📥 Automated DM Sequence:</div>
+                <div id="dmSequenceContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        async function handleGenerateDMFunnel() {
+            const trigger_word = document.getElementById('dmTriggerWord').value;
+            const offer_name = document.getElementById('dmOfferName').value;
+            try {
+                const res = await fetch('/api/dm_auto_responder', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ trigger_word, offer_name })
+                });
+                const data = await res.json();
+                if (data.funnel) {
+                    document.getElementById('autoCommentText').innerText = `"${data.funnel.comment_auto_reply}"`;
+                    const container = document.getElementById('dmSequenceContainer');
+                    container.innerHTML = '';
+                    data.funnel.dm_sequence.forEach(step => {
+                        const div = document.createElement('div');
+                        div.style.cssText = 'background:rgba(15,23,42,0.8); padding:8px; border-radius:6px; font-size:0.82rem; border-left:3px solid #10b981;';
+                        div.innerHTML = `<strong style="color:#10b981;">Step ${step.step} (${step.delay}):</strong> <span style="color:#cbd5e1;">"${step.message}"</span>`;
+                        container.appendChild(div);
+                    });
+                    document.getElementById('dmFunnelOutput').style.display = 'block';
+                    showToast('Comment-to-DM funnel created!', 'success');
+                }
+            } catch (err) {
+                console.error('DM funnel error:', err);
+            }
+        }
+    </script>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <h3>🤖 Trendora: AI Agent Manager</h3>
+            <p>AI-powered social media automation platform for content creation, scheduling and analytics.</p>
+        </div>
+        <div class="footer-center">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </div>
+        <div class="footer-right">
+            <p>Made by Ishita</p>
+            <p>2026 © All Rights Reserved</p>
+        </div>
+    </footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

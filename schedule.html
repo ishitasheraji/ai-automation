@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>Schedule Post</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="carousel.html" class="nav-link">🎨 Carousel</a>
+            <a href="radar.html" class="nav-link">📡 Radar</a>
+            <a href="schedule.html" class="nav-link active">📅 Schedule</a>
+            <a href="analytics.html" class="nav-link">📊 Analytics</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+            <div class="nav-dropdown">
+                <button type="button" class="nav-link dropdown-toggle" onclick="toggleDropdown()">➕ More Tools</button>
+                <div id="moreToolsMenu" class="dropdown-menu">
+                    <a class="dropdown-item" href="suggestions.html">Suggestions</a>
+                    <a class="dropdown-item" href="templates.html">Templates</a>
+                    <a class="dropdown-item" href="ideas.html">Daily Ideas</a>
+                    <a class="dropdown-item" href="batch.html">Batch Content</a>
+                    <a class="dropdown-item" href="repurpose.html">Repurpose</a>
+                    <a class="dropdown-item" href="multiformat.html">Cross-platform Reformat</a>
+                    <a class="dropdown-item" href="voice.html">Voice Caption</a>
+                    <a class="dropdown-item" href="digest.html">Weekly Digest</a>
+                    <a class="dropdown-item" href="hashtag.html">Hashtag Tracker</a>
+                    <a class="dropdown-item" href="inbox.html">Comment/DM Digest</a>
+                    <a class="dropdown-item" href="burnout.html">Burnout Scheduling</a>
+                    <a class="dropdown-item" href="collab.html">Brand Deal Tracker</a>
+                </div>
+            </div>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Content Calendar & Scheduler</p>
+            <h2>AI-Powered Visual Schedule & Post Planner</h2>
+            <p>Schedule content at peak engagement times & organize your multi-channel pipeline.</p>
+            <p class="daily-spark" id="dailySpark">Your daily content spark will appear here.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Scheduled</span>
+                <strong id="statScheduled">—</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Platforms</span>
+                <strong id="statPlatforms">—</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Drafts</span>
+                <strong id="statDrafts">—</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Optimal Posting Times Card -->
+    <section class="content-card" style="margin-top: 24px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid rgba(99,102,241,0.3);">
+        <h3>🔥 AI Recommended Optimal Posting Times</h3>
+        <p class="card-desc">AI analysis of your audience activity patterns for maximum impression reach.</p>
+        <div id="optimalTimesGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-top:16px;">
+            <div style="background:rgba(255,255,255,0.05); padding:16px; border-radius:12px; border-left:4px solid #e1306c;">
+                <div style="font-weight:700; color:#fff;">📸 Instagram</div>
+                <div style="font-size:0.85rem; color:#94a3b8; margin-top:4px;">Peak Days: <strong>Tue, Thu, Sat</strong></div>
+                <div style="font-size:0.85rem; color:#10b981; margin-top:2px;">Best Hours: <strong>6:00 PM - 9:00 PM</strong></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.05); padding:16px; border-radius:12px; border-left:4px solid #0077b5;">
+                <div style="font-weight:700; color:#fff;">💼 LinkedIn</div>
+                <div style="font-size:0.85rem; color:#94a3b8; margin-top:4px;">Peak Days: <strong>Tue, Wed, Thu</strong></div>
+                <div style="font-size:0.85rem; color:#10b981; margin-top:2px;">Best Hours: <strong>8:00 AM - 11:00 AM</strong></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.05); padding:16px; border-radius:12px; border-left:4px solid #1da1f2;">
+                <div style="font-weight:700; color:#fff;">🐦 Twitter / X</div>
+                <div style="font-size:0.85rem; color:#94a3b8; margin-top:4px;">Peak Days: <strong>Mon, Wed, Fri</strong></div>
+                <div style="font-size:0.85rem; color:#10b981; margin-top:2px;">Best Hours: <strong>12:00 PM - 3:00 PM</strong></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.05); padding:16px; border-radius:12px; border-left:4px solid #ff0000;">
+                <div style="font-weight:700; color:#fff;">▶️ YouTube Shorts</div>
+                <div style="font-size:0.85rem; color:#94a3b8; margin-top:4px;">Peak Days: <strong>Fri, Sat, Sun</strong></div>
+                <div style="font-size:0.85rem; color:#10b981; margin-top:2px;">Best Hours: <strong>5:00 PM - 8:00 PM</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <main class="dashboard-grid">
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>📅 Multi-Platform Auto-Scheduler</h2>
+                <p>Queue posts simultaneously across 6 platforms from one calendar.</p>
+            </div>
+            <input type="date" id="postDate">
+
+            <div style="margin-top:12px; margin-bottom:12px;">
+                <label style="display:block; font-weight:600; font-size:0.85rem; color:#cbd5e1; margin-bottom:6px;">Select Platforms to Publish:</label>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; font-size:0.85rem;">
+                    <label><input type="checkbox" name="multiPlatform" value="Instagram" checked> 📸 Instagram</label>
+                    <label><input type="checkbox" name="multiPlatform" value="TikTok" checked> 🎵 TikTok</label>
+                    <label><input type="checkbox" name="multiPlatform" value="LinkedIn" checked> 💼 LinkedIn</label>
+                    <label><input type="checkbox" name="multiPlatform" value="Facebook"> 👥 Facebook</label>
+                    <label><input type="checkbox" name="multiPlatform" value="Twitter / X"> ⚡ X / Twitter</label>
+                    <label><input type="checkbox" name="multiPlatform" value="YouTube Shorts"> ▶️ YouTube Shorts</label>
+                </div>
+            </div>
+
+            <div style="background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); padding:10px; border-radius:8px; margin-bottom:12px; font-size:0.82rem; color:#34d399;">
+                🎯 <strong>AI Recommended Posting Window:</strong> <span id="aiPostingWindowText">Instagram: 6:00 PM - 8:30 PM (Peak Engagement)</span>
+            </div>
+
+            <textarea id="postContent" rows="5" placeholder="Write your content post..." data-char-count="280"></textarea>
+            <button onclick="scheduleMultiPlatformPost()" style="background:#6366f1; width:100%; margin-top:10px;">📅 Auto-Schedule Post across Selected Channels</button>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>♻️ AI Content Recycling Engine</h2>
+                <p>Auto-resurface high-performing old posts with fresh captions.</p>
+            </div>
+            <textarea id="recycleInput" rows="3" placeholder="Paste an old high-performing post..." style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">5 Secret AI tools for creators that save 10 hours every week.</textarea>
+            <button onclick="handleRecycleContent()" style="background:#f97316; width:100%; margin-top:10px;">♻️ Generate 3 Recycled Caption Angles</button>
+
+            <div id="recycledVariantsContainer" style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+                <!-- Filled dynamically -->
+            </div>
+        <!-- Gamified Growth Streaks Widget -->
+        <section class="content-card" style="grid-column: span 1 / -1; border:1px solid rgba(245,158,11,0.4); background:linear-gradient(135deg, rgba(69,26,3,0.8) 0%, rgba(15,23,42,0.9) 100%);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div>
+                    <h3 style="color:#f59e0b; margin:0;">🔥 Gamified Growth Streaks & Milestone Badges</h3>
+                    <p style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;">Stay consistent! Earn milestone badges and keep your daily publishing streak alive.</p>
+                </div>
+                <div style="display:flex; gap:16px; align-items:center;">
+                    <div style="text-align:right;">
+                        <span style="font-size:0.75rem; color:#94a3b8;">ACTIVE STREAK</span>
+                        <div style="font-size:1.6rem; font-weight:800; color:#f59e0b;">🔥 14 Days</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-top:16px;">
+                <div style="background:rgba(15,23,42,0.7); border:1px solid rgba(245,158,11,0.3); border-radius:10px; padding:12px;">
+                    <div style="font-size:0.9rem; font-weight:700; color:#fff;">🔥 7-Day Consistency Master</div>
+                    <div style="font-size:0.78rem; color:#10b981; font-weight:600; margin-top:2px;">✅ Unlocked</div>
+                </div>
+                <div style="background:rgba(15,23,42,0.7); border:1px solid rgba(245,158,11,0.3); border-radius:10px; padding:12px;">
+                    <div style="font-size:0.9rem; font-weight:700; color:#fff;">⚡ 14-Day Streak Warrior</div>
+                    <div style="font-size:0.78rem; color:#10b981; font-weight:600; margin-top:2px;">✅ Unlocked</div>
+                </div>
+                <div style="background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:12px;">
+                    <div style="font-size:0.9rem; font-weight:700; color:#cbd5e1;">🚀 30-Day Growth Titan</div>
+                    <div style="font-size:0.78rem; color:#f59e0b; font-weight:600; margin-top:2px;">⏳ In Progress (14/30)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI 30-Day Content Calendar Auto-Populator -->
+        <section class="content-card" style="grid-column: span 1 / -1; border:1px solid rgba(99,102,241,0.4); background:linear-gradient(135deg, rgba(30,27,75,0.9) 0%, rgba(15,23,42,0.9) 100%);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div>
+                    <h3 style="color:#818cf8; margin:0;">🤖 AI 30-Day Content Calendar Generator</h3>
+                    <p style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;">Input your niche & goal to auto-populate a full 30-day posting schedule into your calendar.</p>
+                </div>
+                <button onclick="handleGenerate30DayCalendar()" class="action-btn primary" style="background:#6366f1;">⚡ Auto-Populate 30-Day Plan</button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;">
+                <div>
+                    <label style="display:block; font-size:0.8rem; font-weight:600; color:#94a3b8;">Niche Category</label>
+                    <input type="text" id="calNicheInput" value="Tech & AI Solopreneurs" style="width:100%; padding:8px; border-radius:8px; background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,0.15);">
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.8rem; font-weight:600; color:#94a3b8;">Primary Goal</label>
+                    <input type="text" id="calGoalInput" value="Drive Email Signups & Follower Growth" style="width:100%; padding:8px; border-radius:8px; background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,0.15);">
+                </div>
+            </div>
+        </section>
+
+        <section class="table-card">
+            <div class="card-heading">
+                <h2>📝 Scheduled Posts</h2>
+                <p>Review your queued content at a glance.</p>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Platform</th>
+                        <th>Content</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleTable"></tbody>
+            </table>
+        </section>
+
+        <section class="calendar-card">
+            <div class="card-heading" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                <div>
+                    <h2>🗓 Shareable Content Calendar</h2>
+                    <p>View scheduled content in a monthly planner grid for clients & team stakeholders.</p>
+                </div>
+                <button onclick="window.print()" class="action-btn secondary" style="padding:6px 12px; font-size:0.8rem;">🔗 Export / Share Calendar PDF</button>
+            </div>
+            <div class="calendar-header">
+                <button type="button" onclick="changeCalendarMonth(-1)">← Prev</button>
+                <button type="button" class="today-btn" onclick="resetCalendar()">Today</button>
+                <div class="calendar-title" id="calendarMonthLabel"></div>
+                <button type="button" onclick="changeCalendarMonth(1)">Next →</button>
+            </div>
+            <div class="calendar-weekdays">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <h3>🤖 Trendora: AI Agent Manager</h3>
+            <p>AI-powered social media automation platform for content creation, scheduling and analytics.</p>
+        </div>
+        <div class="footer-center">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </div>
+        <div class="footer-right">
+            <p>Made by Ishita</p>
+            <p>2026 © All Rights Reserved</p>
+        </div>
+    </footer>
+</div>
+<script src="script.js"></script>
+<script>
+    async function loadBestPostingTimes() {
+        try {
+            const res = await fetch('/api/best_posting_times');
+            const data = await res.json();
+            if (data.recommendations) {
+                const ig = data.recommendations.Instagram;
+                document.getElementById('aiPostingWindowText').innerText = `Instagram: ${ig.best_day} @ ${ig.best_time} (Score: ${ig.engagement_score})`;
+            }
+        } catch (err) {
+            console.error('Error fetching best posting times:', err);
+        }
+    }
+
+    async function scheduleMultiPlatformPost() {
+        const date = document.getElementById('postDate').value;
+        const content = document.getElementById('postContent').value.trim();
+        const checkboxes = document.querySelectorAll('input[name="multiPlatform"]:checked');
+        const platforms = Array.from(checkboxes).map(c => c.value);
+
+        if (!date || !content) {
+            showToast('Please select a date and enter post content.', 'warning');
+            return;
+        }
+        if (platforms.length === 0) {
+            showToast('Please select at least one platform to publish.', 'warning');
+            return;
+        }
+
+        showToast(`Scheduling post across ${platforms.length} platforms...`, 'info');
+
+        try {
+            for (const plat of platforms) {
+                await fetch('/add_post', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ platform: plat, post_date: date, content })
+                });
+            }
+            document.getElementById('postContent').value = '';
+            showToast(`Successfully scheduled post across ${platforms.join(', ')}!`, 'success');
+            if (window.loadSchedule) window.loadSchedule();
+        } catch (err) {
+            console.error('Error scheduling post:', err);
+            showToast('Failed to schedule multi-platform post.', 'error');
+        }
+    }
+
+    async function handleRecycleContent() {
+        const original_post = document.getElementById('recycleInput').value;
+        try {
+            const res = await fetch('/api/recycle_content', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ original_post, platform: 'Instagram' })
+            });
+            const data = await res.json();
+            if (data.variants) {
+                const container = document.getElementById('recycledVariantsContainer');
+                container.innerHTML = '';
+                data.variants.forEach(variant => {
+                    const div = document.createElement('div');
+                    div.style.cssText = 'background:rgba(15,23,42,0.7); border:1px solid rgba(99,102,241,0.3); border-radius:8px; padding:10px; cursor:pointer;';
+                    div.onclick = () => {
+                        document.getElementById('postContent').value = variant.caption;
+                        showToast('Recycled variant copied into post scheduler!', 'success');
+                    };
+                    div.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-size:0.75rem; color:#818cf8; font-weight:700;">${variant.angle}</span>
+                            <span style="font-size:0.75rem; color:#10b981;">Est: ${variant.predicted_reach}</span>
+                        </div>
+                        <div style="font-size:0.85rem; color:#e2e8f0; margin-top:4px;">"${variant.caption}"</div>
+                    `;
+                    container.appendChild(div);
+                });
+                showToast('Generated 3 fresh recycled caption variants!', 'success');
+            }
+        } catch (err) {
+            console.error('Error recycling content:', err);
+        }
+    }
+
+    async function handleGenerate30DayCalendar() {
+        const niche = document.getElementById('calNicheInput').value;
+        const goal = document.getElementById('calGoalInput').value;
+
+        showToast('Auto-populating 30-day content plan...', 'info');
+
+        try {
+            const res = await fetch('/api/generate_30day_calendar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ niche, goal })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+                showToast(`Auto-populated ${data.days_count} posts into your content calendar!`, 'success');
+                if (window.loadSchedule) window.loadSchedule();
+            }
+        } catch (err) {
+            console.error('30-day calendar error:', err);
+            showToast('Failed to generate 30-day calendar.', 'error');
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        loadBestPostingTimes();
+    });
+</script>
+</body>
+</html>

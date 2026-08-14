@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Image Studio — Aspect Cropper & Watermark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+    .studio-grid {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 24px;
+        margin-top: 24px;
+    }
+    @media (max-width: 900px) {
+        .studio-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    .canvas-preview-card {
+        background: #0f172a;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 20px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 420px;
+    }
+    canvas {
+        max-width: 100%;
+        max-height: 480px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+</style>
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>Creator Media Studio</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="studio.html" class="nav-link active">🖼️ Studio</a>
+            <a href="report.html" class="nav-link">📄 Media Kit</a>
+            <a href="upload.html" class="nav-link">📸 Scanner</a>
+            <a href="carousel.html" class="nav-link">🎨 Carousel</a>
+            <a href="analytics.html" class="nav-link">📊 Analytics</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Graphic Studio</p>
+            <h2>Social Aspect Ratio Cropper & Watermark Overlay</h2>
+            <p>Resize images for Instagram Reels (9:16), Square Posts (1:1), or YouTube (16:9) and stamp your custom creator handle.</p>
+        </div>
+    </section>
+
+    <div class="studio-grid">
+        <!-- Controls Panel -->
+        <div class="content-card">
+            <h3>🎛️ Image & Watermark Controls</h3>
+
+            <div style="margin-top:16px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Upload Image</label>
+                <input type="file" id="studioImageInput" accept="image/*" onchange="loadStudioImage(event)" style="width:100%;">
+            </div>
+
+            <div style="margin-top:16px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Social Aspect Ratio</label>
+                <select id="aspectSelect" onchange="renderStudioCanvas()" style="width:100%; padding:10px; border-radius:8px; background:#1e293b; color:#fff;">
+                    <option value="9:16">📱 9:16 Vertical (Reels / Shorts / TikTok)</option>
+                    <option value="1:1" selected>📸 1:1 Square (Instagram Post / LinkedIn)</option>
+                    <option value="16:9">▶️ 16:9 Landscape (YouTube Thumbnail)</option>
+                </select>
+            </div>
+
+            <div style="margin-top:16px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Creator Handle Watermark</label>
+                <input type="text" id="watermarkText" value="@ishitasheraji" oninput="renderStudioCanvas()" placeholder="e.g. @yourhandle" style="width:100%; padding:10px; border-radius:8px; background:#1e293b; color:#fff;">
+            </div>
+
+            <div style="margin-top:16px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Watermark Position</label>
+                <select id="watermarkPos" onchange="renderStudioCanvas()" style="width:100%; padding:10px; border-radius:8px; background:#1e293b; color:#fff;">
+                    <option value="bottom-right" selected>Bottom Right</option>
+                    <option value="bottom-left">Bottom Left</option>
+                    <option value="top-right">Top Right</option>
+                </select>
+            </div>
+
+            <button onclick="downloadStudioCanvas()" class="action-btn primary" style="width:100%; margin-top:20px; background:#10b981;">📥 Download Cropped Graphic</button>
+        </div>
+
+        <!-- Canvas Output -->
+        <div class="content-card">
+            <h3>🖼️ Studio Canvas Preview</h3>
+            <div class="canvas-preview-card">
+                <canvas id="studioCanvas" width="600" height="600"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    let loadedImg = null;
+
+    function loadStudioImage(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const img = new Image();
+        img.onload = function() {
+            loadedImg = img;
+            renderStudioCanvas();
+        };
+        img.src = URL.createObjectURL(file);
+    }
+
+    function renderStudioCanvas() {
+        const canvas = document.getElementById('studioCanvas');
+        const ctx = canvas.getContext('2d');
+        const aspect = document.getElementById('aspectSelect').value;
+        const text = document.getElementById('watermarkText').value;
+        const pos = document.getElementById('watermarkPos').value;
+
+        let width = 600;
+        let height = 600;
+
+        if (aspect === '9:16') {
+            width = 450;
+            height = 800;
+        } else if (aspect === '16:9') {
+            width = 800;
+            height = 450;
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+
+        // Draw background
+        if (loadedImg) {
+            ctx.drawImage(loadedImg, 0, 0, width, height);
+        } else {
+            // Default placeholder gradient canvas
+            const grad = ctx.createLinearGradient(0, 0, width, height);
+            grad.addColorStop(0, '#1e1b4b');
+            grad.addColorStop(1, '#4c1d95');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 24px Poppins';
+            ctx.textAlign = 'center';
+            ctx.fillText('Upload an image to resize', width / 2, height / 2);
+        }
+
+        // Draw Watermark Overlay
+        if (text) {
+            ctx.font = 'bold 18px Poppins';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+
+            const textWidth = ctx.measureText(text).width;
+            let x = width - textWidth - 30;
+            let y = height - 20;
+
+            if (pos === 'bottom-left') {
+                x = 20;
+            } else if (pos === 'top-right') {
+                x = width - textWidth - 30;
+                y = 40;
+            }
+
+            ctx.fillRect(x - 10, y - 22, textWidth + 20, 32);
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'left';
+            ctx.fillText(text, x, y);
+        }
+    }
+
+    function downloadStudioCanvas() {
+        const canvas = document.getElementById('studioCanvas');
+        const link = document.createElement('a');
+        link.download = 'creator_graphic.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    }
+
+    window.onload = function() {
+        renderStudioCanvas();
+    };
+</script>
+</body>
+</html>

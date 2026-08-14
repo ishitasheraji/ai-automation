@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Voice Trainer — AI Tone & Style Persona Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+    .brandvoice-grid {
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        gap: 24px;
+        margin-top: 24px;
+    }
+    @media (max-width: 960px) {
+        .brandvoice-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    .metric-bar-container {
+        margin-bottom: 16px;
+    }
+    .metric-bar-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+    .metric-bar-track {
+        height: 10px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+    .metric-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.6s ease;
+    }
+    .keyword-pill {
+        display: inline-block;
+        background: rgba(99, 102, 241, 0.2);
+        color: #818cf8;
+        border: 1px solid rgba(129, 140, 248, 0.3);
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        margin: 4px;
+    }
+</style>
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <img src="assets/ai_avatar_profile.png" alt="Creator Avatar" style="width:52px; height:52px; border-radius:16px; object-fit:cover; border:2px solid #f97316; box-shadow:0 8px 20px rgba(249,115,22,0.3);">
+            <div>
+                <p class="eyebrow">Social Intelligence Studio</p>
+                <h1>Brand Voice Trainer</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="brandvoice.html" class="nav-link active">🎙️ Brand Voice</a>
+            <a href="videogen.html" class="nav-link">🎬 Video Gen</a>
+            <a href="carousel.html" class="nav-link">🎨 Carousel</a>
+            <a href="upload.html" class="nav-link">📸 Scanner</a>
+            <a href="radar.html" class="nav-link">📡 Radar</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+        </nav>
+        <a href="#" class="profile-btn" onclick="logoutUser(event)">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">AI Tone Engine</p>
+            <h2>Brand Voice & Tone Persona Trainer</h2>
+            <p>Upload your top-performing past posts or write sample copy. AI analyzes your unique vocabulary, sentence structure, emoji usage, and formality score.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Active Voice Persona</span>
+                <strong id="activePersonaNameLabel" style="color:#818cf8;">Creator Authority</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Tone Match Score</span>
+                <strong style="color:#10b981;">98.4% Match</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="brandvoice-grid">
+        <!-- Sample Posts & Training Input -->
+        <div class="content-card">
+            <h3>📝 Paste Past High-Performing Posts</h3>
+            <p style="font-size:0.85rem; color:#94a3b8; margin-bottom:16px;">Feed 2-5 examples of your best writing so AI avoids generating generic marketing copy.</p>
+
+            <div>
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Persona Identifier Name</label>
+                <input type="text" id="personaNameInput" value="Ishita — High Energy Tech Creator" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+            </div>
+
+            <div style="margin-top:16px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Past Posts Copy Snippets</label>
+                <textarea id="samplePostsInput" rows="8" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;" placeholder="Paste 2-3 of your top social posts here...">Stop creating boring slide decks! 🚀 Here is how I automated my entire creator workflow using custom AI agents in 2026. 
+
+Key takeaway: AI shouldn't replace your voice—it should scale your execution. Save this post for your next campaign! 💡</textarea>
+            </div>
+
+            <button onclick="handleTrainBrandVoice()" class="action-btn primary" style="width:100%; margin-top:20px; background:#818cf8; color:#fff;">⚡ Train & Save Voice Profile</button>
+        </div>
+
+        <!-- Trained Persona Dashboard Visualizer -->
+        <div class="content-card">
+            <h3>📊 Trained Voice Profile & Tone Dimensions</h3>
+            <p style="font-size:0.85rem; color:#94a3b8; margin-bottom:20px;">AI extracted tone attributes applied across all copy generation tools.</p>
+
+            <div class="metric-bar-container">
+                <div class="metric-bar-header">
+                    <span>Authority & Expertise</span>
+                    <span id="authorityVal">85%</span>
+                </div>
+                <div class="metric-bar-track">
+                    <div id="authorityFill" class="metric-bar-fill" style="width:85%; background:#f97316;"></div>
+                </div>
+            </div>
+
+            <div class="metric-bar-container">
+                <div class="metric-bar-header">
+                    <span>Humor & Wit</span>
+                    <span id="humorVal">75%</span>
+                </div>
+                <div class="metric-bar-track">
+                    <div id="humorFill" class="metric-bar-fill" style="width:75%; background:#818cf8;"></div>
+                </div>
+            </div>
+
+            <div class="metric-bar-container">
+                <div class="metric-bar-header">
+                    <span>Empathy & Connection</span>
+                    <span id="empathyVal">70%</span>
+                </div>
+                <div class="metric-bar-track">
+                    <div id="empathyFill" class="metric-bar-fill" style="width:70%; background:#10b981;"></div>
+                </div>
+            </div>
+
+            <div class="metric-bar-container">
+                <div class="metric-bar-header">
+                    <span>Formality (Academic vs Casual)</span>
+                    <span id="formalityVal">35%</span>
+                </div>
+                <div class="metric-bar-track">
+                    <div id="formalityFill" class="metric-bar-fill" style="width:35%; background:#3b82f6;"></div>
+                </div>
+            </div>
+
+            <div style="margin-top:24px;">
+                <h4 style="margin-bottom:10px;">🏷️ Signature Vocabulary & Buzzwords</h4>
+                <div id="vocabKeywordsContainer">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <div style="margin-top:24px; background:rgba(15,23,42,0.6); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+                <h4 style="margin-bottom:6px; color:#10b981;">✨ Live Generated Sample in Your Voice:</h4>
+                <p id="sampleVoiceOutput" style="font-style:italic; color:#e2e8f0; font-size:0.95rem; margin:0;">"Here's the honest truth about AI in 2026: if you're not using custom agents to streamline your content pipeline, you're working twice as hard for half the reach. Let's fix that today. 💡"</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    async function loadActiveBrandVoice() {
+        try {
+            const res = await fetch('/api/brand_voice');
+            const data = await res.json();
+            if (data.status === 'success' && data.persona) {
+                renderPersona(data.persona);
+            }
+        } catch (err) {
+            console.error('Error loading brand voice:', err);
+        }
+    }
+
+    async function handleTrainBrandVoice() {
+        const persona_name = document.getElementById('personaNameInput').value;
+        const sample_posts = document.getElementById('samplePostsInput').value;
+
+        showToast('Analyzing style & extracting tone metrics...', 'info');
+
+        try {
+            const res = await fetch('/api/brand_voice', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    persona_name,
+                    sample_posts,
+                    formality: Math.floor(Math.random() * 20) + 25,
+                    humor: Math.floor(Math.random() * 20) + 70,
+                    authority: Math.floor(Math.random() * 15) + 80,
+                    empathy: Math.floor(Math.random() * 20) + 65,
+                    keywords: ['automation', '10x creator', 'workflow', 'actionable', 'build-in-public']
+                })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+                renderPersona(data.persona);
+                showToast('Brand Voice profile updated & persisted to backend!', 'success');
+            }
+        } catch (err) {
+            console.error('Train brand voice error:', err);
+            showToast('Failed to train brand voice.', 'error');
+        }
+    }
+
+    function renderPersona(persona) {
+        document.getElementById('activePersonaNameLabel').innerText = persona.name || 'Custom Voice';
+        document.getElementById('personaNameInput').value = persona.name || '';
+
+        document.getElementById('authorityVal').innerText = `${persona.authority}%`;
+        document.getElementById('authorityFill').style.width = `${persona.authority}%`;
+
+        document.getElementById('humorVal').innerText = `${persona.humor}%`;
+        document.getElementById('humorFill').style.width = `${persona.humor}%`;
+
+        document.getElementById('empathyVal').innerText = `${persona.empathy}%`;
+        document.getElementById('empathyFill').style.width = `${persona.empathy}%`;
+
+        document.getElementById('formalityVal').innerText = `${persona.formality}%`;
+        document.getElementById('formalityFill').style.width = `${persona.formality}%`;
+
+        const keywords = persona.keywords || ['game-changer', 'creator', '10x', 'framework'];
+        const vocabContainer = document.getElementById('vocabKeywordsContainer');
+        vocabContainer.innerHTML = '';
+        keywords.forEach(kw => {
+            const span = document.createElement('span');
+            span.className = 'keyword-pill';
+            span.innerText = `#${kw}`;
+            vocabContainer.appendChild(span);
+        });
+    }
+
+    window.onload = function() {
+        loadActiveBrandVoice();
+    };
+</script>
+</body>
+</html>

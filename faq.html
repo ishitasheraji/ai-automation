@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequently Asked Questions — AI Social Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+    .faq-container {
+        max-width: 900px;
+        margin: 32px auto 0;
+    }
+    .faq-search-box {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 1.05rem;
+        border-radius: 16px;
+        border: 1px solid rgba(230, 215, 200, 0.8);
+        background: #ffffff;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+        margin-bottom: 24px;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+    .faq-search-box:focus {
+        border-color: #F97316;
+    }
+    .faq-categories {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+    }
+    .faq-cat-btn {
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(230, 215, 200, 0.8);
+        background: #ffffff;
+        color: #4b5563;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .faq-cat-btn.active, .faq-cat-btn:hover {
+        background: #F97316;
+        color: #ffffff;
+        border-color: #F97316;
+    }
+    .faq-item {
+        background: #ffffff;
+        border: 1px solid rgba(230, 215, 200, 0.6);
+        border-radius: 16px;
+        margin-bottom: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        transition: border-color 0.2s ease;
+    }
+    .faq-item:hover {
+        border-color: rgba(249, 115, 22, 0.4);
+    }
+    .faq-question {
+        width: 100%;
+        padding: 20px 24px;
+        background: none;
+        border: none;
+        text-align: left;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2D2522;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+    }
+    .faq-icon {
+        font-size: 1.4rem;
+        color: #F97316;
+        transition: transform 0.3s ease;
+    }
+    .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+    }
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+        padding: 0 24px;
+        color: #4b5563;
+        line-height: 1.65;
+        font-size: 0.98rem;
+    }
+    .faq-item.open .faq-answer {
+        max-height: 300px;
+        padding: 0 24px 20px 24px;
+    }
+</style>
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>Help & FAQ Center</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="carousel.html" class="nav-link">🎨 Carousel</a>
+            <a href="radar.html" class="nav-link">📡 Radar</a>
+            <a href="schedule.html" class="nav-link">📅 Schedule</a>
+            <a href="analytics.html" class="nav-link">📊 Analytics</a>
+            <a href="faq.html" class="nav-link active">❓ FAQ</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Knowledge Base</p>
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know about AI Social Studio content generation, scheduling, and analytics.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Topics Covered</span>
+                <strong>12 Articles</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="faq-container">
+        <!-- Search Input -->
+        <input type="text" id="faqSearch" class="faq-search-box" placeholder="🔍 Search questions (e.g., carousel, schedule, AI model, pricing)..." onkeyup="filterFaqs()">
+
+        <!-- Category Pills -->
+        <div class="faq-categories">
+            <button class="faq-cat-btn active" onclick="filterCategory('all', this)">All Questions</button>
+            <button class="faq-cat-btn" onclick="filterCategory('general', this)">General</button>
+            <button class="faq-cat-btn" onclick="filterCategory('ai', this)">AI Generation</button>
+            <button class="faq-cat-btn" onclick="filterCategory('scheduler', this)">Scheduling</button>
+            <button class="faq-cat-btn" onclick="filterCategory('analytics', this)">Analytics & ROI</button>
+        </div>
+
+        <!-- FAQ Accordion Items -->
+        <div id="faqList">
+            <div class="faq-item" data-category="general">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is AI Trendora: AI Agent Manager?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    AI Trendora: AI Agent Manager is an end-to-end AI automation platform designed for content creators, social media managers, and agencies to generate carousels, track competitor hooks, schedule posts at optimal times, and forecast ROI.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="ai">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>How does the AI Carousel Deck Builder work?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    The Carousel Builder converts any topic prompt into a multi-slide structured deck (5, 7, or 10 slides). You can customize themes like Cyber Purple or Warm Amber and export slides directly as multi-page PDFs or image graphics.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="ai">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I customize the brand voice for captions?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Yes! Under the Voice & Persona tool, you can train your brand tone (e.g., Professional, Authoritative, Witty, Conversational) to ensure all generated captions sound authentically like your brand.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="scheduler">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>How are the AI Optimal Posting Times calculated?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Our AI models analyze historical audience engagement density across platforms (Instagram, LinkedIn, Twitter/X, YouTube Shorts) to highlight peak hour slots tailored for maximum reach.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="analytics">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>How does the ROI & Growth Forecaster work?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    The ROI forecaster calculates expected monthly impressions, follower growth rates, and potential sponsorship revenue based on your target niche and weekly post frequency.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="general">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Is my data securely saved in the database?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Yes. All posts, competitor radar accounts, custom settings, user roles, and generated content are persisted safely in the Flask/SQLite database engine.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="scheduler">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I schedule posts to multiple social accounts at once?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Absolutely. The Content Scheduler allows multi-select platform publishing (Instagram, LinkedIn, Twitter, Facebook) with automatic post date queueing.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    function toggleFaq(btn) {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+    }
+
+    function filterCategory(cat, btn) {
+        document.querySelectorAll('.faq-cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const items = document.querySelectorAll('.faq-item');
+        items.forEach(item => {
+            if (cat === 'all' || item.dataset.category === cat) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+
+    function filterFaqs() {
+        const query = document.getElementById('faqSearch').value.toLowerCase();
+        const items = document.querySelectorAll('.faq-item');
+        items.forEach(item => {
+            const text = item.innerText.toLowerCase();
+            if (text.includes(query)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+</script>
+</body>
+</html>

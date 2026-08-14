@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Marketing ROI & Ad Spend Calculator — Trendora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+    .roi-layout {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 24px;
+        margin-top: 24px;
+    }
+    @media (max-width: 900px) {
+        .roi-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+    .metric-grid-card {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+    }
+    .roi-stat-box {
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+    }
+    .roi-stat-box span {
+        display: block;
+        font-size: 0.85rem;
+        color: #94a3b8;
+        margin-bottom: 6px;
+    }
+    .roi-stat-box strong {
+        display: block;
+        font-size: 1.8rem;
+        color: #fff;
+        font-weight: 700;
+    }
+</style>
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>AI Marketing ROI & Spend Calculator</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="roicalculator.html" class="nav-link active">🧮 ROI Calculator</a>
+            <a href="adgenerator.html" class="nav-link">📢 Ad Generator</a>
+            <a href="leadmagnet.html" class="nav-link">🎁 Lead Magnet</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Financial & Campaign Forecast</p>
+            <h2>Calculate ROAS, Customer Acquisition Cost & Revenue</h2>
+            <p>Input your ad budget, average CPC, and conversion rates to get instant profit metrics, Customer Acquisition Cost (CAC), and Return on Ad Spend (ROAS)!</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>ROI Forecast Engine</span>
+                <strong style="color:#6366f1;">Active ⚡</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="roi-layout">
+        <!-- Input Parameters Form -->
+        <div class="content-card">
+            <h3>📊 Campaign Metrics Input</h3>
+            <p class="card-desc">Enter your marketing numbers to calculate campaign profitability.</p>
+
+            <div class="form-group-stack" style="display:flex; flex-direction:column; gap:14px; margin-top:16px;">
+                <label style="font-size:0.88rem; color:#94a3b8; font-weight:600;">Monthly Ad Budget ($)</label>
+                <input type="number" id="roiBudget" value="1000" placeholder="1000">
+
+                <label style="font-size:0.88rem; color:#94a3b8; font-weight:600;">Avg Cost Per Click (CPC $)</label>
+                <input type="number" step="0.10" id="roiCpc" value="1.50" placeholder="1.50">
+
+                <label style="font-size:0.88rem; color:#94a3b8; font-weight:600;">Landing Page Conversion Rate (%)</label>
+                <input type="number" step="0.5" id="roiConv" value="3.5" placeholder="3.5">
+
+                <label style="font-size:0.88rem; color:#94a3b8; font-weight:600;">Average Customer Value ($)</label>
+                <input type="number" id="roiVal" value="150" placeholder="150">
+
+                <button onclick="handleCalculateROI()" class="action-btn primary" style="width:100%; margin-top:10px; background:#6366f1;">🧮 Calculate ROI & Profitability</button>
+            </div>
+        </div>
+
+        <!-- Calculated Output Dashboard -->
+        <div class="content-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3>📈 Profitability Forecast Results</h3>
+                <span id="roiStatus" style="font-size:0.85rem; color:#94a3b8;">Click calculate to update</span>
+            </div>
+
+            <div id="roiResultsContainer" style="display:none;">
+                <!-- Verdict Banner -->
+                <div id="roiVerdictBox" style="background:rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.3); padding:16px; border-radius:14px; margin-bottom:20px; font-weight:700; color:#fff; font-size:1.1rem; text-align:center;">
+                    🔥 Highly Profitable Campaign
+                </div>
+
+                <!-- 4 Stat Boxes -->
+                <div class="metric-grid-card">
+                    <div class="roi-stat-box">
+                        <span>Projected Clicks</span>
+                        <strong id="statClicks">666</strong>
+                    </div>
+                    <div class="roi-stat-box">
+                        <span>New Leads/Sales</span>
+                        <strong id="statLeads" style="color:#10b981;">23</strong>
+                    </div>
+                    <div class="roi-stat-box">
+                        <span>Projected Revenue</span>
+                        <strong id="statRevenue" style="color:#f97316;">$3,450.00</strong>
+                    </div>
+                    <div class="roi-stat-box">
+                        <span>Return on Ad Spend (ROAS)</span>
+                        <strong id="statRoas" style="color:#818cf8;">345.0%</strong>
+                    </div>
+                </div>
+
+                <!-- Additional Breakdown -->
+                <div style="background:rgba(15,23,42,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:18px; margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="color:#94a3b8;">Customer Acquisition Cost (CAC):</span>
+                    <strong id="statCac" style="color:#10b981; font-size:1.2rem;">$43.48 / lead</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    async function handleCalculateROI() {
+        const budget = parseFloat(document.getElementById('roiBudget').value) || 0;
+        const cpc = parseFloat(document.getElementById('roiCpc').value) || 0;
+        const conversion_rate = parseFloat(document.getElementById('roiConv').value) || 0;
+        const customer_value = parseFloat(document.getElementById('roiVal').value) || 0;
+
+        document.getElementById('roiStatus').innerText = '⚡ Calculating...';
+
+        try {
+            const res = await fetch('/api/calculate_marketing_roi', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ budget, cpc, conversion_rate, customer_value })
+            });
+            const data = await res.json();
+            renderRoiResults(data);
+        } catch (err) {
+            console.error('Error calculating ROI:', err);
+            document.getElementById('roiStatus').innerText = '❌ Error calculating';
+        }
+    }
+
+    function renderRoiResults(data) {
+        document.getElementById('roiStatus').innerText = '✅ Calculation Complete!';
+        document.getElementById('roiVerdictBox').innerText = data.verdict || '🔥 Highly Profitable Campaign';
+
+        document.getElementById('statClicks').innerText = data.projected_clicks;
+        document.getElementById('statLeads').innerText = data.projected_leads;
+        document.getElementById('statRevenue').innerText = data.projected_revenue;
+        document.getElementById('statRoas').innerText = data.roas;
+        document.getElementById('statCac').innerText = `${data.cac} / acquisition`;
+
+        document.getElementById('roiResultsContainer').style.display = 'block';
+    }
+</script>
+</body>
+</html>

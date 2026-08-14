@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Short Video Generator — Reels, TikTok & Shorts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+    .videogen-workspace {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 24px;
+        margin-top: 24px;
+    }
+    .video-player-grid {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 20px;
+        align-items: start;
+    }
+    @media (max-width: 1024px) {
+        .videogen-workspace {
+            grid-template-columns: 1fr;
+        }
+        .video-player-grid {
+            grid-template-columns: 1fr;
+            justify-items: center;
+        }
+    }
+    @media (max-width: 480px) {
+        .video-preview-phone {
+            width: 280px !important;
+            height: 500px !important;
+        }
+        .caption-overlay-text {
+            font-size: 1.05rem !important;
+            padding: 8px 12px !important;
+        }
+    }
+    .video-preview-phone {
+        width: 310px;
+        height: 560px;
+        background: linear-gradient(135deg, #09090b 0%, #18181b 100%);
+        border: 4px solid #3f3f46;
+        border-radius: 36px;
+        margin: 0 auto;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 30px rgba(99, 102, 241, 0.2);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px;
+    }
+    .video-bg-simulation {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 50%, #030712 100%);
+        z-index: 1;
+        opacity: 0.85;
+        transition: all 0.5s ease;
+    }
+    .video-overlay-content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .scene-badge-pill {
+        align-self: flex-start;
+        background: rgba(249, 115, 22, 0.25);
+        color: #f97316;
+        border: 1px solid rgba(249, 115, 22, 0.5);
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+    .caption-overlay-text {
+        text-align: center;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #ffffff;
+        text-shadow: 0 4px 12px rgba(0,0,0,0.9), 0 0 8px rgba(99,102,241,0.8);
+        background: rgba(0,0,0,0.4);
+        padding: 12px 16px;
+        border-radius: 12px;
+        backdrop-filter: blur(8px);
+        margin-bottom: 24px;
+        line-height: 1.35;
+    }
+    .scene-card-item {
+        background: rgba(30, 41, 59, 0.7);
+        border-left: 4px solid #f97316;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 12px;
+    }
+</style>
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <img src="assets/ai_avatar_profile.png" alt="Creator Avatar" style="width:52px; height:52px; border-radius:16px; object-fit:cover; border:2px solid #f97316; box-shadow:0 8px 20px rgba(249,115,22,0.3);">
+            <div>
+                <p class="eyebrow">Social Intelligence Studio</p>
+                <h1>AI Short Video Generator</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="videogen.html" class="nav-link active">🎬 Video Gen</a>
+            <a href="brandvoice.html" class="nav-link">🎙️ Brand Voice</a>
+            <a href="carousel.html" class="nav-link">🎨 Carousel</a>
+            <a href="upload.html" class="nav-link">📸 Scanner</a>
+            <a href="radar.html" class="nav-link">📡 Radar</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+        </nav>
+        <a href="#" class="profile-btn" onclick="logoutUser(event)">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Content Creation Engine</p>
+            <h2>AI Short Video Generator (Reels, TikTok & Shorts)</h2>
+            <p>Transform any text prompt or blog post into a high-engaging vertical video complete with stock visuals, AI voiceover, and styled auto-captions.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Video Format</span>
+                <strong style="color:#f97316;">9:16 Vertical</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Render Speed</span>
+                <strong style="color:#10b981;">⚡ ~3.2 Seconds</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="videogen-workspace">
+        <!-- Input & Controls Panel -->
+        <div class="content-card">
+            <h3>🎛️ Video Generator Controls</h3>
+            
+            <div style="margin-top:16px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Topic / Blog Post Prompt</label>
+                <textarea id="videoTopicInput" rows="4" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;" placeholder="e.g. 3 Secret AI productivity tools that save 10 hours a week for solopreneurs...">5 AI Tools That Feel Illegal to Know in 2026 for Content Creators</textarea>
+            </div>
+
+            <div style="margin-top:14px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Target Video Platform</label>
+                <select id="videoFormatSelect" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                    <option value="Instagram Reel (9:16)" selected>📱 Instagram Reel (9:16)</option>
+                    <option value="TikTok Video (9:16)">🎵 TikTok Video (9:16)</option>
+                    <option value="YouTube Shorts (9:16)">▶️ YouTube Shorts (9:16)</option>
+                </select>
+            </div>
+
+            <div style="margin-top:14px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">AI Voiceover Style</label>
+                <select id="videoVoiceStyle" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                    <option value="Energetic" selected>🔥 Energetic & Hype</option>
+                    <option value="Deep Authority">💼 Deep Executive Authority</option>
+                    <option value="Storyteller">🎭 Witty Storyteller</option>
+                </select>
+            </div>
+
+            <div style="margin-top:14px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">AI Visual Generation Style</label>
+                <select id="videoVisualTheme" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                    <option value="Cyberpunk Neon 3D" selected>🌆 Cyberpunk Neon 3D Grid</option>
+                    <option value="Futuristic Holographic Dashboard">📊 Holographic Analytics Interface</option>
+                    <option value="Cinematic Studio Lighting">🎙️ Cinematic Creator Studio</option>
+                    <option value="Minimalist Pastel Render">🎨 Minimalist 3D Geometry</option>
+                </select>
+            </div>
+
+            <div style="margin-top:14px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Background Music Track</label>
+                <select id="videoMusicTrack" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                    <option value="Synthwave Cyberpunk Beat" selected>🎵 Synthwave Cyberpunk Beat (Trending)</option>
+                    <option value="Lofi Chill Beats">☕ Lofi Chill Hop Beats</option>
+                    <option value="High Energy Phonk">⚡ High Energy Phonk Drive</option>
+                </select>
+            </div>
+
+            <div style="margin-top:14px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Auto Caption Style</label>
+                <select id="videoCaptionStyle" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                    <option value="Bold Glowing Subtitles" selected>✨ Bold Glowing Subtitles</option>
+                    <option value="Alex Hormozi Yellow-Green">🟡 Alex Hormozi Pop Style</option>
+                    <option value="Clean Minimalist White">⚪ Clean Minimalist White</option>
+                </select>
+            </div>
+
+            <button onclick="handleGenerateVideo()" class="action-btn primary" style="width:100%; margin-top:20px; background:#f97316;">⚡ Generate AI Video Project & Images</button>
+        </div>
+
+        <!-- Interactive Phone Video Render & Timeline -->
+        <div class="content-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+                <h3>📱 9:16 Video Player & Timed Scenes</h3>
+                <div style="display:flex; gap:10px;">
+                    <button class="action-btn primary" onclick="playGeneratedVideoAudio()" style="background:#10b981; padding:8px 16px;">▶ Play Audio Preview</button>
+                    <button class="action-btn secondary" onclick="stopGeneratedVideoAudio()" style="padding:8px 16px;">⏹ Stop</button>
+                </div>
+            </div>
+
+            <div class="video-player-grid">
+                <!-- Phone Mockup Canvas -->
+                <div class="video-preview-phone">
+                    <div id="phoneBg" class="video-bg-simulation"></div>
+                    <div class="video-overlay-content">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span id="activeSceneBadge" class="scene-badge-pill">Scene 1 / 4</span>
+                            <span style="font-size:0.75rem; color:rgba(255,255,255,0.7);">HD 1080x1920</span>
+                        </div>
+                        <div>
+                            <div id="activeCaptionText" class="caption-overlay-text">⚡ STOP SCROLLING! 5 AI TOOLS THAT FEEL ILLEGAL TO KNOW</div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#cbd5e1; background:rgba(0,0,0,0.5); padding:6px 12px; border-radius:8px;">
+                                <span>🎙️ AI Voice Active</span>
+                                <span>🎵 Stock Audio Synced</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene Breakdown Timeline -->
+                <div>
+                    <h4 style="margin-bottom:12px; color:#f97316;">🎬 Generated Scene Timeline Mappings</h4>
+                    <div id="scenesTimelineContainer">
+                        <!-- Dynamic scenes populated via script -->
+                    </div>
+
+                    <!-- AI Hashtag & Video SEO Generator Box -->
+                    <div style="margin-top:20px; background:rgba(15,23,42,0.8); border:1px solid rgba(249,115,22,0.3); border-radius:12px; padding:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                            <h4 style="margin:0; color:#f97316; font-size:0.95rem;">🏷️ AI Video SEO & Viral Hashtag Generator</h4>
+                            <span style="font-size:0.75rem; color:#10b981; background:rgba(16,185,129,0.15); padding:2px 8px; border-radius:4px;">Rank #1 on Reels/TikTok</span>
+                        </div>
+                        <p style="font-size:0.8rem; color:#cbd5e1; margin-top:4px;">Auto-generated SEO tags & hashtags optimized for maximum organic reach:</p>
+                        <div id="videoHashtagContainer" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+                            <span style="background:rgba(249,115,22,0.2); color:#f97316; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:600;">#ViralReels</span>
+                            <span style="background:rgba(99,102,241,0.2); color:#818cf8; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:600;">#ShortsGrowth</span>
+                            <span style="background:rgba(16,185,129,0.2); color:#10b981; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:600;">#AITools2026</span>
+                            <span style="background:rgba(236,72,153,0.2); color:#f472b6; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:600;">#TikTokShop</span>
+                        </div>
+                    </div>
+
+                    <!-- Complete Video Post Caption & Bio Link Package Box -->
+                    <div style="margin-top:16px; background:linear-gradient(135deg, rgba(30,27,75,0.9) 0%, rgba(15,23,42,0.9) 100%); border:1px solid rgba(99,102,241,0.4); border-radius:12px; padding:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                            <h4 style="margin:0; color:#818cf8; font-size:0.95rem;">📝 Complete Video Post Caption & Bio Link Package</h4>
+                            <button onclick="copyFullCaptionPackage()" class="action-btn primary" style="background:#6366f1; padding:4px 12px; font-size:0.78rem;">📋 Copy Full Post Package</button>
+                        </div>
+                        
+                        <div style="margin-top:10px;">
+                            <label style="display:block; font-size:0.75rem; color:#94a3b8; font-weight:600;">FULL POST CAPTION & HASHTAGS</label>
+                            <textarea id="fullPostCaptionBox" rows="4" style="width:100%; padding:8px; border-radius:8px; background:#0f172a; color:#f8fafc; border:1px solid rgba(255,255,255,0.15); font-size:0.85rem; margin-top:4px;" readonly>⚡ Stop scrolling! Here is the secret to 10x your reach and sales in seconds. Check out the step-by-step breakdown below! 👇
+
+🔗 Offer / Product Link: https://socialflow.ai/offer
+🏷️ Hashtags: #ViralReels #ShortsGrowth #AITools2026 #TikTokShop</textarea>
+                        </div>
+
+                        <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; background:rgba(15,23,42,0.6); padding:8px 12px; border-radius:8px; border:1px solid rgba(16,185,129,0.3);">
+                            <span style="font-size:0.8rem; color:#cbd5e1;">🔗 Trackable Offer Bio Link:</span>
+                            <a id="videoOfferLink" href="https://socialflow.ai/offer" target="_blank" style="font-size:0.8rem; color:#10b981; font-weight:700; text-decoration:underline;">https://socialflow.ai/offer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    let activeVideoProject = null;
+    let currentSceneIndex = 0;
+    let sceneTimer = null;
+
+    async function handleGenerateVideo() {
+        const topic = document.getElementById('videoTopicInput').value;
+        const format = document.getElementById('videoFormatSelect').value;
+        const voice_style = document.getElementById('videoVoiceStyle').value;
+        const caption_style = document.getElementById('videoCaptionStyle').value;
+
+        showToast('Generating AI Video breakdown...', 'info');
+
+        try {
+            const res = await fetch('/api/video_generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ topic, format, voice_style, caption_style })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+                activeVideoProject = data;
+                renderSceneTimeline(data.scenes);
+                displayScene(0);
+
+                // Populate AI Video SEO Hashtags & Full Caption Package dynamically
+                const words = topic.split(' ').filter(w => w.length > 3);
+                const tagContainer = document.getElementById('videoHashtagContainer');
+                let generatedTagString = '#ReelsViral #TikTokShop #ShortsTrend #GrowthHacks';
+                if (tagContainer) {
+                    tagContainer.innerHTML = '';
+                    const baseTags = ['#ReelsViral', '#TikTokShop', '#ShortsTrend', '#GrowthHacks'];
+                    const customTags = words.map(w => `#${w.replace(/[^a-zA-Z0-9]/g, '')}`);
+                    const allTags = [...customTags.slice(0, 4), ...baseTags];
+                    generatedTagString = allTags.join(' ');
+                    allTags.forEach((tag, idx) => {
+                        const colors = ['rgba(249,115,22,0.2)', 'rgba(99,102,241,0.2)', 'rgba(16,185,129,0.2)', 'rgba(236,72,153,0.2)'];
+                        const textColors = ['#f97316', '#818cf8', '#10b981', '#f472b6'];
+                        const span = document.createElement('span');
+                        span.style.cssText = `background:${colors[idx % 4]}; color:${textColors[idx % 4]}; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer;`;
+                        span.innerText = tag;
+                        span.onclick = () => {
+                            navigator.clipboard.writeText(tag);
+                            showToast(`Copied ${tag} to clipboard!`, 'success');
+                        };
+                        tagContainer.appendChild(span);
+                    });
+                }
+
+                // Update Full Caption & Offer Bio Link Box
+                const slug = topic.toLowerCase().replace(/[^a-z0-9]/g, '-').slice(0, 20);
+                const linkUrl = `https://socialflow.ai/offer/${slug}`;
+                const fullCaption = `⚡ STOP SCROLLING! Here is the secret breakdown for ${topic}.
+
+🔥 Step-by-step strategy:
+1. 1-Click AI Deck & Script Generation
+2. Custom Brand Voice Training
+3. 10x Organic Reach & Conversion
+
+🔗 Claim Special Offer / Bio Link: ${linkUrl}
+
+🏷️ Hashtags:
+${generatedTagString}`;
+
+                document.getElementById('fullPostCaptionBox').value = fullCaption;
+                const linkElem = document.getElementById('videoOfferLink');
+                if (linkElem) {
+                    linkElem.innerText = linkUrl;
+                    linkElem.href = linkUrl;
+                }
+
+                showToast('Video project, full caption & offer link generated!', 'success');
+            }
+        } catch (err) {
+            console.error('Video generation error:', err);
+            showToast('Failed to generate video project.', 'error');
+        }
+    }
+
+    function copyFullCaptionPackage() {
+        const text = document.getElementById('fullPostCaptionBox').value;
+        navigator.clipboard.writeText(text);
+        showToast('Full post caption, offer link & hashtags copied to clipboard!', 'success');
+    }
+
+    function renderSceneTimeline(scenes) {
+        const container = document.getElementById('scenesTimelineContainer');
+        container.innerHTML = '';
+        scenes.forEach((scene, index) => {
+            const item = document.createElement('div');
+            item.className = 'scene-card-item';
+            item.style.cursor = 'pointer';
+            item.onclick = () => displayScene(index);
+            item.innerHTML = `
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <img src="${scene.image_url || 'assets/creator_studio_hero.png'}" alt="Scene visual" style="width:54px; height:84px; object-fit:cover; border-radius:6px; border:1px solid #f97316;">
+                    <div style="flex:1;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <strong style="color:#ffffff;">Scene ${scene.scene_num}: ${scene.timecode}</strong>
+                            <span style="font-size:0.75rem; color:#818cf8; background:rgba(99,102,241,0.2); padding:2px 8px; border-radius:4px;">Visual Synced</span>
+                        </div>
+                        <p style="font-size:0.85rem; color:#94a3b8; margin:2px 0;"><strong>Visual:</strong> ${scene.stock_visual}</p>
+                        <p style="font-size:0.88rem; color:#f8fafc; margin:2px 0;"><strong>Voice:</strong> "${scene.voiceover}"</p>
+                        <p style="font-size:0.82rem; color:#f97316; margin:0;"><strong>Caption:</strong> ${scene.caption}</p>
+                    </div>
+                </div>
+            `;
+            container.appendChild(item);
+        });
+    }
+
+    function displayScene(index) {
+        if (!activeVideoProject || !activeVideoProject.scenes[index]) return;
+        currentSceneIndex = index;
+        const scene = activeVideoProject.scenes[index];
+        document.getElementById('activeSceneBadge').innerText = `Scene ${scene.scene_num} / ${activeVideoProject.scenes.length}`;
+        document.getElementById('activeCaptionText').innerText = scene.caption;
+
+        if (scene.image_url) {
+            document.getElementById('phoneBg').style.background = `url('${scene.image_url}') center/cover no-repeat`;
+        } else {
+            const gradients = [
+                'linear-gradient(135deg, #1e1b4b 0%, #3b0764 50%, #030712 100%)',
+                'linear-gradient(135deg, #064e3b 0%, #022c22 50%, #0f172a 100%)',
+                'linear-gradient(135deg, #451a03 0%, #78350f 50%, #1e1b4b 100%)',
+                'linear-gradient(135deg, #31103f 0%, #431407 50%, #0f172a 100%)'
+            ];
+            document.getElementById('phoneBg').style.background = gradients[index % gradients.length];
+        }
+    }
+
+    function playGeneratedVideoAudio() {
+        if (!activeVideoProject || !activeVideoProject.full_voiceover) {
+            showToast('Please generate a video project first.', 'warning');
+            return;
+        }
+        if (!window.speechSynthesis) {
+            showToast('Web Speech Synthesis is not supported in this browser.', 'error');
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(activeVideoProject.full_voiceover);
+        utterance.rate = 1.1;
+        utterance.pitch = 1.0;
+
+        utterance.onstart = () => {
+            showToast('Playing AI video voiceover audio...', 'info');
+            currentSceneIndex = 0;
+            displayScene(0);
+            if (sceneTimer) clearInterval(sceneTimer);
+            sceneTimer = setInterval(() => {
+                currentSceneIndex = (currentSceneIndex + 1) % activeVideoProject.scenes.length;
+                displayScene(currentSceneIndex);
+            }, 3500);
+        };
+
+        utterance.onend = () => {
+            stopGeneratedVideoAudio();
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function stopGeneratedVideoAudio() {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        if (sceneTimer) clearInterval(sceneTimer);
+    }
+
+    window.onload = function() {
+        handleGenerateVideo();
+    };
+</script>
+</body>
+</html>

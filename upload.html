@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Media Assistant — Photo & Video Caption Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+    .upload-container {
+        display: grid;
+        grid-template-columns: 400px 1fr;
+        gap: 24px;
+        margin-top: 24px;
+    }
+    @media (max-width: 900px) {
+        .upload-container {
+            grid-template-columns: 1fr;
+        }
+    }
+    .drop-zone {
+        border: 2px dashed rgba(99, 102, 241, 0.5);
+        background: rgba(15, 23, 42, 0.6);
+        border-radius: 20px;
+        padding: 36px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+        border-color: #f97316;
+        background: rgba(249, 115, 22, 0.1);
+    }
+    .preview-media-box {
+        width: 100%;
+        max-height: 320px;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #000;
+    }
+    .preview-media-box img, .preview-media-box video {
+        max-width: 100%;
+        max-height: 320px;
+        object-fit: contain;
+    }
+    .caption-option-card {
+        background: rgba(30, 41, 59, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .caption-option-card:hover {
+        border-color: #6366f1;
+        background: rgba(99, 102, 241, 0.15);
+    }
+</style>
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>Photo & Video AI Assistant</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="upload.html" class="nav-link active">📸 Media Assistant</a>
+            <a href="carousel.html" class="nav-link">🎨 Carousel</a>
+            <a href="radar.html" class="nav-link">📡 Radar</a>
+            <a href="schedule.html" class="nav-link">📅 Schedule</a>
+            <a href="analytics.html" class="nav-link">📊 Analytics</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Visual AI Assistant</p>
+            <h2>Upload Any Photo or Video for Instant AI Suggestions</h2>
+            <p>Drag and drop your media file. AI will analyze the scene, suggest viral captions, hashtags, and ideal posting times!</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>AI Scan Engine</span>
+                <strong style="color:#10b981;">Ready ⚡</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="upload-container">
+        <!-- Media File Upload Zone -->
+        <div class="content-card">
+            <h3>📁 Upload Photo or Video</h3>
+            <p class="card-desc">Select or drop image/video to generate instant post suggestions.</p>
+
+            <div id="dropZone" class="drop-zone" onclick="document.getElementById('mediaInput').click()">
+                <div style="font-size:2.5rem; margin-bottom:8px;">📸 🎥</div>
+                <div style="font-weight:600; color:#fff;">Click or Drag & Drop File</div>
+                <div style="font-size:0.85rem; color:#94a3b8; margin-top:4px;">Supports PNG, JPG, MP4, MOV</div>
+                <input type="file" id="mediaInput" accept="image/*,video/*" style="display:none;" onchange="handleFileSelected(event)">
+            </div>
+
+            <!-- Preview Box -->
+            <div id="previewBox" class="preview-media-box" style="display:none;">
+                <!-- Dynamically filled -->
+            </div>
+
+            <!-- Language Selector -->
+            <div style="margin-top:16px;">
+                <label style="display:block; font-size:0.85rem; font-weight:600; color:#94a3b8; margin-bottom:8px;">🌐 Select Target Caption & Hashtag Language:</label>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="lang-pill-btn active" data-lang="all" onclick="selectLang('all')">🌐 All Languages</button>
+                    <button type="button" class="lang-pill-btn" data-lang="english" onclick="selectLang('english')">🇬🇧 English</button>
+                    <button type="button" class="lang-pill-btn" data-lang="hindi" onclick="selectLang('hindi')">🇮🇳 Hindi (हिन्दी)</button>
+                    <button type="button" class="lang-pill-btn" data-lang="gujarati" onclick="selectLang('gujarati')">🌾 Gujarati (ગુજરાતી)</button>
+                </div>
+            </div>
+
+            <!-- Tone Selector -->
+            <div style="margin-top:16px;">
+                <label style="display:block; font-size:0.85rem; font-weight:600; color:#94a3b8; margin-bottom:8px;">🎭 Select Caption Tone & Style:</label>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="tone-pill-btn active" data-tone="viral" onclick="selectTone('viral')">🔥 Viral & Energetic</button>
+                    <button type="button" class="tone-pill-btn" data-tone="professional" onclick="selectTone('professional')">💼 Professional</button>
+                    <button type="button" class="tone-pill-btn" data-tone="funny" onclick="selectTone('funny')">😂 Humorous & Funny</button>
+                </div>
+            </div>
+
+            <!-- Platform Presets -->
+            <div style="margin-top:16px;">
+                <label style="display:block; font-size:0.85rem; font-weight:600; color:#94a3b8; margin-bottom:8px;">📱 Target Social Platform Preset:</label>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="platform-pill-btn active" data-platform="reels" onclick="selectPlatform('reels')">📸 Reels</button>
+                    <button type="button" class="platform-pill-btn" data-platform="shorts" onclick="selectPlatform('shorts')">🔴 Shorts</button>
+                    <button type="button" class="platform-pill-btn" data-platform="moj" onclick="selectPlatform('moj')">🇮🇳 Moj</button>
+                    <button type="button" class="platform-pill-btn" data-platform="tiktok" onclick="selectPlatform('tiktok')">🎵 TikTok</button>
+                    <button type="button" class="platform-pill-btn" data-platform="linkedin" onclick="selectPlatform('linkedin')">💼 LinkedIn</button>
+                </div>
+            </div>
+
+            <button id="analyzeBtn" onclick="handleAnalyzeMedia()" class="action-btn primary" style="width:100%; margin-top:20px; display:none;">✨ Analyze Media & Suggest Post</button>
+        </div>
+
+        <!-- AI Output Suggestions Studio -->
+        <div class="content-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3>🤖 AI Visual Suggestions</h3>
+                <span id="scanStatus" style="font-size:0.85rem; color:#94a3b8;">Upload a file to begin</span>
+            </div>
+
+            <!-- Scene Analysis Breakdown -->
+            <div id="sceneCard" style="background:rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.3); padding:16px; border-radius:14px; margin-bottom:20px; display:none;">
+                <div style="font-weight:700; color:#818cf8; font-size:0.85rem; text-transform:uppercase;">📸 Visual Scene Recognition</div>
+                <div id="sceneText" style="color:#f8fafc; font-size:0.95rem; margin-top:6px;"></div>
+                <div style="display:flex; gap:16px; margin-top:12px; font-size:0.85rem;">
+                    <div>Best Platform: <strong id="recPlatform" style="color:#10b981;">—</strong></div>
+                    <div>Peak Slot: <strong id="recTime" style="color:#f59e0b;">—</strong></div>
+                </div>
+            </div>
+
+            <!-- Suggested Captions -->
+            <div id="captionsContainer" style="display:none;">
+                <h4 style="margin-bottom:12px; color:#fff;">💬 Generated Viral Captions (Click to copy)</h4>
+                <div id="captionsList"></div>
+            </div>
+
+            <!-- SEO Titles & Descriptions -->
+            <div id="seoContainer" style="display:none; margin-top:20px;">
+                <h4 style="margin-bottom:12px; color:#38bdf8;">🎥 High-CTR SEO Video Titles & Descriptions</h4>
+                <div id="seoList"></div>
+            </div>
+
+            <!-- Hashtags -->
+            <div id="hashtagsContainer" style="display:none; margin-top:20px;">
+                <h4 style="margin-bottom:8px; color:#fff;">🏷️ Targeted Hashtags</h4>
+                <div id="hashtagsList"></div>
+            </div>
+
+            <!-- Smart Photo/Video Content Ideas -->
+            <div id="contentIdeasContainer" style="display:none; margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1);">
+                <h4 id="contentIdeasHeader" style="margin-bottom:12px; color:#f97316;">💡 AI Content Ideas</h4>
+                <div id="contentIdeasBox" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+
+            <!-- AI Product Photo Enhancer Studio Section -->
+            <div style="margin-top:32px; padding:20px; background:linear-gradient(135deg, rgba(30,27,75,0.8) 0%, rgba(15,23,42,0.9) 100%); border:1px solid rgba(168,85,247,0.4); border-radius:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h3 style="color:#c084fc; margin:0;">✨ AI Product Photo Studio Enhancer</h3>
+                    <span style="font-size:0.75rem; background:rgba(192,132,252,0.2); color:#c084fc; padding:4px 10px; border-radius:999px; font-weight:700;">PRO STUDIO</span>
+                </div>
+                <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:16px;">Turn raw product shots into 4K studio quality with AI background replacement & lighting control.</p>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+                    <div>
+                        <label style="display:block; font-size:0.8rem; font-weight:600; color:#94a3b8; margin-bottom:4px;">Studio Background Environment</label>
+                        <select id="productBgPreset" style="width:100%; padding:8px; border-radius:8px; background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,0.15);">
+                            <option value="Studio Softbox & Marble" selected>🏛️ Luxury White Marble & Softbox</option>
+                            <option value="Cyberpunk Neon Grid">⚡ Cyberpunk Neon Glow & Dark Acrylic</option>
+                            <option value="Tropical Sunrise Podium">🌿 Sunlit Tropical Leaf & Wood Podium</option>
+                            <option value="Minimalist Pastel Gradient">🎨 Minimalist Pastel Aesthetic</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:0.8rem; font-weight:600; color:#94a3b8; margin-bottom:4px;">Lighting Setup</label>
+                        <select id="productLighting" style="width:100%; padding:8px; border-radius:8px; background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,0.15);">
+                            <option value="Warm Ambient Glow" selected>💡 Warm Ambient Soft Light</option>
+                            <option value="Dramatic Rim Light">⚡ High Contrast Dramatic Rim Light</option>
+                            <option value="Natural Sunlight Rays">☀️ Natural Golden Hour Sun Rays</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="handleEnhanceProductPhoto()" class="action-btn primary" style="width:100%; background:linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);">⚡ Enhance Product Photo to Studio Quality</button>
+
+                <div id="productEnhanceOutput" style="display:none; margin-top:16px; padding:12px; background:rgba(0,0,0,0.4); border-radius:12px; border:1px dashed rgba(192,132,252,0.4);">
+                    <div style="display:flex; gap:16px; align-items:center;">
+                        <img src="assets/creator_studio_hero.png" alt="Enhanced Product" style="width:90px; height:90px; object-fit:cover; border-radius:8px; border:2px solid #a855f7;">
+                        <div>
+                            <div style="font-weight:700; color:#10b981; font-size:0.9rem;">✅ Rendered 4K Studio Quality</div>
+                            <div id="enhanceDetailText" style="font-size:0.8rem; color:#cbd5e1; margin-top:4px;">Applied Studio Softbox & Marble with Warm Ambient Glow lighting.</div>
+                            <button onclick="showToast('Downloaded 4K Enhanced Product Photo!', 'success')" class="action-btn secondary" style="margin-top:8px; padding:4px 12px; font-size:0.75rem;">📥 Download 4K Render</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .lang-pill-btn, .tone-pill-btn, .platform-pill-btn {
+        background: rgba(30, 41, 59, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #94a3b8;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .lang-pill-btn:hover, .tone-pill-btn:hover, .platform-pill-btn:hover {
+        border-color: #6366f1;
+        color: #fff;
+    }
+    .lang-pill-btn.active, .tone-pill-btn.active, .platform-pill-btn.active {
+        background: #6366f1;
+        border-color: #6366f1;
+        color: #fff;
+        font-weight: 600;
+    }
+    .lang-section-badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 12px;
+        margin-bottom: 8px;
+    }
+    .badge-english { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .badge-hindi { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-gujarati { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+</style>
+
+<script src="script.js"></script>
+<script>
+    let selectedFile = null;
+    let currentAnalysis = null;
+    let activeLanguage = 'all';
+    let activeTone = 'viral';
+    let activePlatform = 'reels';
+
+    function selectLang(lang) {
+        activeLanguage = lang;
+        document.querySelectorAll('.lang-pill-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+        if (currentAnalysis) renderAnalysis(currentAnalysis);
+    }
+
+    function selectTone(tone) {
+        activeTone = tone;
+        document.querySelectorAll('.tone-pill-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-tone') === tone);
+        });
+        if (selectedFile) handleAnalyzeMedia();
+    }
+
+    function selectPlatform(plat) {
+        activePlatform = plat;
+        document.querySelectorAll('.platform-pill-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-platform') === plat);
+        });
+        if (selectedFile) handleAnalyzeMedia();
+    }
+
+    function handleFileSelected(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        selectedFile = file;
+
+        const previewBox = document.getElementById('previewBox');
+        previewBox.innerHTML = '';
+        previewBox.style.display = 'flex';
+
+        if (file.type.startsWith('video/')) {
+            const video = document.createElement('video');
+            video.src = URL.createObjectURL(file);
+            video.controls = true;
+            previewBox.appendChild(video);
+        } else {
+            const img = document.createElement('img');
+            img.src = URL.createObjectURL(file);
+            previewBox.appendChild(img);
+        }
+
+        document.getElementById('analyzeBtn').style.display = 'inline-block';
+        document.getElementById('scanStatus').innerText = `File loaded: ${file.name} (${file.type.startsWith('video/') ? 'Video' : 'Photo'})`;
+    }
+
+    async function handleAnalyzeMedia() {
+        if (!selectedFile) return;
+
+        document.getElementById('scanStatus').innerText = '⚡ AI Scanning Media...';
+        const media_type = selectedFile.type.startsWith('video/') ? 'video' : 'image';
+
+        try {
+            const res = await fetch('/api/analyze_media', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    filename: selectedFile.name,
+                    media_type,
+                    language: activeLanguage,
+                    tone: activeTone,
+                    platform: activePlatform
+                })
+            });
+            const data = await res.json();
+            currentAnalysis = data;
+            renderAnalysis(data);
+        } catch (err) {
+            console.error('Error analyzing media:', err);
+        }
+    }
+
+    function renderAnalysis(data) {
+        document.getElementById('scanStatus').innerText = '✅ Analysis Complete!';
+
+        document.getElementById('sceneText').innerText = data.scene_analysis;
+        document.getElementById('recPlatform').innerText = data.recommended_platform;
+        document.getElementById('recTime').innerText = data.best_time;
+        document.getElementById('sceneCard').style.display = 'block';
+
+        const list = document.getElementById('captionsList');
+        list.innerHTML = '';
+
+        const seoList = document.getElementById('seoList');
+        seoList.innerHTML = '';
+
+        const hashtagsList = document.getElementById('hashtagsList');
+        hashtagsList.innerHTML = '';
+
+        const langsToRender = activeLanguage === 'all' ? ['english', 'hindi', 'gujarati'] : [activeLanguage];
+
+        const langMeta = {
+            english: { name: '🇬🇧 English', badgeClass: 'badge-english' },
+            hindi: { name: '🇮🇳 Hindi (हिन्दी)', badgeClass: 'badge-hindi' },
+            gujarati: { name: '🌾 Gujarati (ગુજરાતી)', badgeClass: 'badge-gujarati' }
+        };
+
+        langsToRender.forEach(langKey => {
+            const caps = data.captions_by_lang[langKey] || [];
+            const htags = data.hashtags_by_lang[langKey] || '';
+            const seoTitles = (data.seo_titles_by_lang && data.seo_titles_by_lang[langKey]) || [];
+            const seoDesc = (data.seo_descriptions_by_lang && data.seo_descriptions_by_lang[langKey]) || '';
+            const meta = langMeta[langKey];
+
+            // Render Captions
+            if (caps.length > 0) {
+                const groupDiv = document.createElement('div');
+                groupDiv.style.marginBottom = '16px';
+                groupDiv.innerHTML = `<span class="lang-section-badge ${meta.badgeClass}">${meta.name}</span>`;
+
+                caps.forEach((cap, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'caption-option-card';
+                    
+                    let strategyExplain = '';
+                    if (i === 0) {
+                        strategyExplain = '💡 <strong>Why it works:</strong> Starts with an attention-grabbing scroll-stopper hook, clearly highlights the core topic, and uses a direct call-to-action (CTA) to save/comment.';
+                    } else if (i === 1) {
+                        strategyExplain = '💡 <strong>Why it works:</strong> Leverages relatable storytelling & behind-the-scenes curiosity to build trust and increase watch time.';
+                    } else {
+                        strategyExplain = '💡 <strong>Why it works:</strong> Uses viral peer tagging & question framing to boost comment section activity and algorithm reach.';
+                    }
+
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <span style="font-size:0.8rem; font-weight:700; color:#818cf8;">Option 0${i+1}</span>
+                            <span style="font-size:0.75rem; color:#10b981; font-weight:600;">⚡ High Conversion</span>
+                        </div>
+                        <div style="color:#f8fafc; font-size:0.95rem; line-height:1.5; font-weight:500;">"${cap}"</div>
+                        <div style="margin-top:10px; padding:8px 12px; background:rgba(99,102,241,0.12); border-left:3px solid #6366f1; border-radius:6px; font-size:0.82rem; color:#cbd5e1;">
+                            ${strategyExplain}
+                        </div>
+                    `;
+                    card.onclick = () => {
+                        navigator.clipboard.writeText(cap);
+                        alert(`📋 ${meta.name} Caption copied to clipboard!`);
+                    };
+                    groupDiv.appendChild(card);
+                });
+                list.appendChild(groupDiv);
+            }
+
+            // Render SEO Titles & Descriptions
+            if (seoTitles.length > 0 || seoDesc) {
+                const seoCard = document.createElement('div');
+                seoCard.style.cssText = 'background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.3); padding: 14px; border-radius: 12px; margin-bottom: 14px;';
+                
+                let titlesHtml = seoTitles.map(t => `<li style="margin-bottom:4px; cursor:pointer;" onclick="navigator.clipboard.writeText('${t.replace(/'/g, "\\'")}'); alert('📋 Title copied!');">📌 "${t}"</li>`).join('');
+
+                seoCard.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <span class="lang-section-badge ${meta.badgeClass}">${meta.name}</span>
+                        <button onclick="navigator.clipboard.writeText('${(seoDesc || '').replace(/\n/g, '\\n').replace(/'/g, "\\'")}'); alert('📋 Description copied!');" class="action-btn secondary" style="padding:4px 10px; font-size:0.75rem;">📋 Copy Description</button>
+                    </div>
+                    <div style="font-weight:700; color:#38bdf8; font-size:0.85rem; margin-bottom:6px;">High-CTR Video Titles:</div>
+                    <ul style="color:#f8fafc; font-size:0.9rem; margin-left:16px; margin-bottom:12px;">${titlesHtml}</ul>
+                    <div style="font-weight:700; color:#38bdf8; font-size:0.85rem; margin-bottom:4px;">Full SEO Description:</div>
+                    <div style="background:#0f172a; padding:10px; border-radius:8px; color:#cbd5e1; font-size:0.85rem; white-space:pre-line;">${seoDesc}</div>
+                `;
+                seoList.appendChild(seoCard);
+            }
+
+            // Render Hashtags
+            if (htags) {
+                const hCard = document.createElement('div');
+                hCard.style.cssText = 'background:#1e293b; padding:14px; border-radius:12px; margin-bottom:12px;';
+                hCard.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <span class="lang-section-badge ${meta.badgeClass}">${meta.name}</span>
+                        <button onclick="copySpecificHashtags('${htags.replace(/'/g, "\\'")}', '${meta.name}')" class="action-btn secondary" style="padding:4px 10px; font-size:0.75rem;">📋 Copy</button>
+                    </div>
+                    <div style="color:#818cf8; font-weight:600; font-size:0.92rem; line-height:1.6;">${htags}</div>
+                `;
+                hashtagsList.appendChild(hCard);
+            }
+        });
+
+        document.getElementById('captionsContainer').style.display = 'block';
+        document.getElementById('seoContainer').style.display = 'block';
+        document.getElementById('hashtagsContainer').style.display = 'block';
+
+        // Render Photo Video Ideas vs Video Continuation Ideas
+        if (data.content_ideas && data.content_ideas.length) {
+            document.getElementById('contentIdeasHeader').innerText = data.ideas_header || '💡 AI Content Ideas';
+            const ideasBox = document.getElementById('contentIdeasBox');
+            ideasBox.innerHTML = '';
+            data.content_ideas.forEach((idea, idx) => {
+                const ideaDiv = document.createElement('div');
+                ideaDiv.style.cssText = 'background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(249, 115, 22, 0.3); border-radius: 12px; padding: 14px; color: #f8fafc; font-size: 0.92rem; line-height: 1.5;';
+                ideaDiv.innerHTML = `<strong>Idea 0${idx+1}:</strong> ${idea}`;
+                ideasBox.appendChild(ideaDiv);
+            });
+            document.getElementById('contentIdeasContainer').style.display = 'block';
+        }
+    }
+
+    function copySpecificHashtags(htags, langName) {
+        navigator.clipboard.writeText(htags);
+        alert(`🏷️ ${langName} Hashtags copied to clipboard!`);
+    }
+
+    function handleEnhanceProductPhoto() {
+        const preset = document.getElementById('productBgPreset').value;
+        const lighting = document.getElementById('productLighting').value;
+
+        showToast('Applying AI studio lighting & background swap...', 'info');
+
+        fetch('/api/enhance_product_photo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ preset, lighting })
+        })
+        .then(res => res.json())
+        .then(res => {
+            if (res.status === 'success') {
+                document.getElementById('enhanceDetailText').innerText = `Applied ${res.data.preset_applied} with ${res.data.lighting_setup} lighting.`;
+                document.getElementById('productEnhanceOutput').style.display = 'block';
+                showToast('Product photo enhanced to 4K Studio Quality!', 'success');
+            }
+        })
+        .catch(err => {
+            console.error('Enhance error:', err);
+            showToast('Failed to enhance product photo.', 'error');
+        });
+    }
+
+    // Drag & Drop Setup
+    const dropZone = document.getElementById('dropZone');
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, e => {
+            e.preventDefault();
+            e.stopPropagation();
+        });
+    });
+    dropZone.addEventListener('dragover', () => dropZone.classList.add('dragover'));
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', e => {
+        dropZone.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length) {
+            document.getElementById('mediaInput').files = files;
+            handleFileSelected({ target: { files } });
+        }
+    });
+</script>
+</body>
+</html>

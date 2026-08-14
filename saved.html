@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saved Content Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>Saved Content Library</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="suggestions.html" class="nav-link">🚀 Suggestions</a>
+            <a href="templates.html" class="nav-link">📋 Templates</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+            <a href="profile.html" class="nav-link">👤 Profile</a>
+            <a href="settings.html" class="nav-link">⚙️ Settings</a>
+            <div class="nav-dropdown">
+                <button type="button" class="nav-link dropdown-toggle" onclick="toggleDropdown()">➕ More Tools</button>
+                <div id="moreToolsMenu" class="dropdown-menu">
+                    <a class="dropdown-item" href="ideas.html">Daily Ideas</a>
+                    <a class="dropdown-item" href="batch.html">Batch Content</a>
+                    <a class="dropdown-item" href="repurpose.html">Repurpose</a>
+                    <a class="dropdown-item" href="multiformat.html">Cross-platform Reformat</a>
+                    <a class="dropdown-item" href="voice.html">Voice Caption</a>
+                    <a class="dropdown-item" href="digest.html">Weekly Digest</a>
+                    <a class="dropdown-item" href="hashtag.html">Hashtag Tracker</a>
+                    <a class="dropdown-item" href="inbox.html">Comment/DM Digest</a>
+                    <a class="dropdown-item" href="burnout.html">Burnout Scheduling</a>
+                    <a class="dropdown-item" href="collab.html">Brand Deal Tracker</a>
+                </div>
+            </div>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Workspace Library</p>
+            <h2>Manage saved content</h2>
+            <p>Keep your captions, briefs, and workflow ideas organized in one place.</p>
+            <p class="daily-spark" id="dailySpark">Your daily content spark will appear here.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Saved Items</span>
+                <strong id="savedTotal">0</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Captions</span>
+                <strong id="savedCaptions">0</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Hashtags</span>
+                <strong id="savedHashtags">0</strong>
+            </div>
+        </div>
+    </section>
+
+    <main class="dashboard-grid">
+        <section class="table-card library-card">
+            <div class="card-heading">
+                <h2>💾 Saved Content Library</h2>
+                <p>Manage your saved captions and hashtags.</p>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;align-items:center;">
+                <button class="card-link-btn" onclick="exportSaved('csv')">Export CSV</button>
+                <button class="card-link-btn" onclick="exportSaved('pdf')">Export PDF</button>
+                <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
+                    <label style="font-weight:600;color:#5C4D46;">A/B Test:</label>
+                    <select id="abCaptionA" style="padding:8px;border-radius:8px;border:1px solid rgba(230,215,200,0.6);"></select>
+                    <select id="abCaptionB" style="padding:8px;border-radius:8px;border:1px solid rgba(230,215,200,0.6);"></select>
+                    <button class="card-link-btn" onclick="(function(){const a=document.getElementById('abCaptionA').value;const b=document.getElementById('abCaptionB').value;if(!a||!b||a===b){alert('Select two different captions');return;}createAbTest('Quick A/B Test',a,b)})()">Create A/B Test</button>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">Type</th>
+                        <th style="width: 20%;">Topic</th>
+                        <th style="width: 53%;">Content</th>
+                        <th style="width: 12%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="libraryTable"></tbody>
+            </table>
+            <div style="margin-top:12px;">
+                <h3 style="margin:6px 0;">A/B Tests</h3>
+                <div id="abTestsList"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <h3>🤖 Trendora: AI Agent Manager</h3>
+            <p>AI-powered social media automation platform for content creation, scheduling and analytics.</p>
+        </div>
+        <div class="footer-center">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </div>
+        <div class="footer-right">
+            <p>Made by Ishita</p>
+            <p>2026 © All Rights Reserved</p>
+        </div>
+    </footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

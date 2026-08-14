@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Carousel Generator — Visual Deck Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+    .carousel-workspace {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 24px;
+        margin-top: 24px;
+    }
+    @media (max-width: 900px) {
+        .carousel-workspace {
+            grid-template-columns: 1fr;
+        }
+    }
+    .carousel-card-preview {
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        border: 2px solid rgba(255,255,255,0.1);
+        border-radius: 20px;
+        padding: 32px;
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    .carousel-card-preview.theme-gradient {
+        background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+    }
+    .carousel-card-preview.theme-neon {
+        background: linear-gradient(135deg, #09090b 0%, #18181b 100%);
+        border-color: #6366f1;
+    }
+    .carousel-card-preview.theme-warm {
+        background: linear-gradient(135deg, #451a03 0%, #78350f 100%);
+    }
+    .slide-badge {
+        display: inline-block;
+        background: rgba(99, 102, 241, 0.2);
+        color: #818cf8;
+        border: 1px solid rgba(129, 140, 248, 0.4);
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 16px;
+    }
+    .slide-headline {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.3;
+        margin-bottom: 12px;
+    }
+    .slide-subtext {
+        font-size: 1.05rem;
+        color: #cbd5e1;
+        line-height: 1.6;
+    }
+    .slide-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 32px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        font-size: 0.85rem;
+        color: #94a3b8;
+    }
+    .slide-nav-btns {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        margin-top: 16px;
+    }
+    .slide-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .slide-dot.active {
+        background: #6366f1;
+        width: 24px;
+        border-radius: 999px;
+    }
+</style>
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>Carousel Deck Builder</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="carousel.html" class="nav-link active">🎨 Carousel</a>
+            <a href="radar.html" class="nav-link">📡 Radar</a>
+            <a href="schedule.html" class="nav-link">📅 Schedule</a>
+            <a href="analytics.html" class="nav-link">📊 Analytics</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Visual Content Generator</p>
+            <h2>AI Instagram & LinkedIn Carousel Deck Builder</h2>
+            <p>Transform topic prompts into high-converting multi-slide carousel decks with custom visual themes.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Total Generated</span>
+                <strong id="carouselCount">18 Decks</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="carousel-workspace">
+        <!-- Controls Sidebar -->
+        <div class="content-card">
+            <h3>⚙️ Deck Generator Settings</h3>
+            <p class="card-desc">Enter your topic and parameters to generate slide copy & graphics.</p>
+            <form id="carouselForm" onsubmit="handleGenerateCarousel(event)" style="margin-top: 16px;">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label style="display:block; font-weight:600; margin-bottom:6px;">Topic / Concept</label>
+                    <input type="text" id="carouselTopic" class="form-control" value="10 Secret AI Tools for Creators" placeholder="e.g. 5 Growth Hacks for 2026" required style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label style="display:block; font-weight:600; margin-bottom:6px;">Number of Slides</label>
+                    <select id="carouselSlidesCount" class="form-control" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                        <option value="5" selected>5 Slides (Standard)</option>
+                        <option value="7">7 Slides (Deep Dive)</option>
+                        <option value="10">10 Slides (Ultimate Guide)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display:block; font-weight:600; margin-bottom:6px;">Visual Theme</label>
+                    <select id="carouselTheme" class="form-control" onchange="updateCarouselTheme()" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#fff;">
+                        <option value="theme-gradient" selected>💜 Cyber Purple Gradient</option>
+                        <option value="theme-neon">⚡ Dark Neon Glow</option>
+                        <option value="theme-warm">🔥 Warm Amber Sunset</option>
+                    </select>
+                </div>
+                <button type="submit" class="action-btn primary" style="width:100%;">✨ Generate Carousel Deck</button>
+            </form>
+        </div>
+
+        <!-- Live Visual Preview Container -->
+        <div class="content-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3>🖼️ Live Slide Deck Preview</h3>
+                <span id="slideCounterText" style="font-size:0.9rem; color:#94a3b8; font-weight:600;">Slide 1 of 5</span>
+            </div>
+
+            <!-- Slide Viewport -->
+            <div id="carouselCardPreview" class="carousel-card-preview theme-gradient" style="position:relative; overflow:hidden;">
+                <div id="slideImageOverlay" style="margin-bottom:16px;">
+                    <img src="assets/social_carousel_cover.png" alt="Carousel Graphic" style="width:100%; height:180px; object-fit:cover; border-radius:14px; box-shadow:0 8px 20px rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.15);">
+                </div>
+                <div>
+                    <span id="previewTag" class="slide-badge">SWIPE FOR GUIDE</span>
+                    <h2 id="previewHeadline" class="slide-headline">How to Master 10 Secret AI Tools for Creators</h2>
+                    <p id="previewSubtext" class="slide-subtext">Swipe to unlock step-by-step strategies & actionable growth tips -></p>
+                </div>
+                <div class="slide-footer">
+                    <span>@yourbrand</span>
+                    <span>Swipe Left ➔</span>
+                </div>
+            </div>
+
+            <!-- Slide Navigation Controls -->
+            <div class="slide-nav-btns">
+                <button class="action-btn secondary" onclick="prevSlide()">◀ Previous</button>
+                <div id="slideDotsContainer" style="display:flex; gap:8px;"></div>
+                <button class="action-btn secondary" onclick="nextSlide()">Next ▶</button>
+                <button class="action-btn primary" onclick="exportCarouselDeck()" style="margin-left: auto;">📥 Export PDF / Images</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    let currentDeck = [];
+    let currentSlideIdx = 0;
+
+    async function handleGenerateCarousel(e) {
+        e.preventDefault();
+        const topic = document.getElementById('carouselTopic').value;
+        const slides_count = document.getElementById('carouselSlidesCount').value;
+        const theme = document.getElementById('carouselTheme').value;
+
+        try {
+            const res = await fetch('/api/generate_carousel', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ topic, slides_count, theme })
+            });
+            const data = await res.json();
+            if (data.slides) {
+                currentDeck = data.slides;
+                currentSlideIdx = 0;
+                renderSlide(currentSlideIdx);
+                renderDots();
+            }
+        } catch (err) {
+            console.error('Error generating carousel:', err);
+        }
+    }
+
+    function renderSlide(idx) {
+        if (!currentDeck || currentDeck.length === 0) return;
+        const slide = currentDeck[idx];
+        document.getElementById('previewTag').innerText = slide.tag;
+        document.getElementById('previewHeadline').innerText = slide.headline;
+        document.getElementById('previewSubtext').innerText = slide.subtext;
+        document.getElementById('slideCounterText').innerText = `Slide ${idx + 1} of ${currentDeck.length}`;
+
+        const dots = document.querySelectorAll('.slide-dot');
+        dots.forEach((dot, i) => {
+            if (i === idx) dot.classList.add('active');
+            else dot.classList.remove('active');
+        });
+    }
+
+    function renderDots() {
+        const container = document.getElementById('slideDotsContainer');
+        container.innerHTML = '';
+        currentDeck.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = `slide-dot ${i === 0 ? 'active' : ''}`;
+            dot.onclick = () => {
+                currentSlideIdx = i;
+                renderSlide(i);
+            };
+            container.appendChild(dot);
+        });
+    }
+
+    function prevSlide() {
+        if (currentSlideIdx > 0) {
+            currentSlideIdx--;
+            renderSlide(currentSlideIdx);
+        }
+    }
+
+    function nextSlide() {
+        if (currentSlideIdx < currentDeck.length - 1) {
+            currentSlideIdx++;
+            renderSlide(currentSlideIdx);
+        }
+    }
+
+    function updateCarouselTheme() {
+        const theme = document.getElementById('carouselTheme').value;
+        const card = document.getElementById('carouselCardPreview');
+        card.className = `carousel-card-preview ${theme}`;
+    }
+
+    function exportCarouselDeck() {
+        alert('✨ Carousel Deck Exported successfully as PDF & High-Res PNG slides!');
+    }
+
+    window.onload = function() {
+        // Initialize default deck
+        currentDeck = [
+            { slide_num: 1, tag: "SWIPE FOR GUIDE", headline: "How to Master 10 Secret AI Tools for Creators", subtext: "Swipe to unlock step-by-step strategies & actionable growth tips ->" },
+            { slide_num: 2, tag: "STEP 1", headline: "01. Define Your Automated Content Engine", subtext: "Set up automated triggers to save 15+ hours weekly. Eliminate manual repetitive tasks." },
+            { slide_num: 3, tag: "STEP 2", headline: "02. AI-Assisted Scripting & Drafting", subtext: "Leverage specialized LLM prompts to outline and draft top-performing viral hooks." },
+            { slide_num: 4, tag: "STEP 3", headline: "03. Measure & Optimize Conversion", subtext: "Track conversion metrics & audience engagement rate to double down on winning formats." },
+            { slide_num: 5, tag: "CTA", headline: "Ready to Automate Your Content Workflow?", subtext: "Save this carousel 📌 & Tag a creator who needs this system!" }
+        ];
+        renderSlide(0);
+        renderDots();
+    };
+</script>
+</body>
+</html>

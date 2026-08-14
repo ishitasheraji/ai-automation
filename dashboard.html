@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialFlow AI: AI Agent Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <img src="assets/ai_avatar_profile.png" alt="Creator Avatar" style="width:52px; height:52px; border-radius:16px; object-fit:cover; border:2px solid #f97316; box-shadow:0 8px 20px rgba(249,115,22,0.3);">
+            <div>
+                <p class="eyebrow">Social Intelligence Studio</p>
+                <h1>SocialFlow AI: AI Agent Manager</h1>
+            </div>
+            <div style="background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:#10b981; padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:600; display:inline-flex; align-items:center; gap:6px;">
+                <span style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block;"></span>
+                AI Engines Operational — 18ms
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link active">🏠 Dashboard</a>
+            <a href="videogen.html" class="nav-link">🎬 Video Gen</a>
+            <a href="brandvoice.html" class="nav-link">🎙️ Brand Voice Studio</a>
+            <a href="schedule.html" class="nav-link">📅 Schedule</a>
+            <a href="analytics.html" class="nav-link">📊 Analytics</a>
+            <a href="faq.html" class="nav-link">❓ FAQ</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+            <div class="nav-dropdown">
+                <button type="button" class="nav-link dropdown-toggle" onclick="toggleDropdown()">➕ More Tools</button>
+                <div id="moreToolsMenu" class="dropdown-menu">
+                    <a class="dropdown-item" href="videogen.html">AI Video Generator</a>
+                    <a class="dropdown-item" href="brandvoice.html">Brand Voice Trainer</a>
+                    <a class="dropdown-item" href="suggestions.html">Suggestions</a>
+                    <a class="dropdown-item" href="templates.html">Templates</a>
+                    <a class="dropdown-item" href="ideas.html">Daily Ideas</a>
+                    <a class="dropdown-item" href="batch.html">Batch Content</a>
+                    <a class="dropdown-item" href="repurpose.html">Repurpose</a>
+                    <a class="dropdown-item" href="digest.html">Weekly Digest</a>
+                    <a class="dropdown-item" href="hashtag.html">Hashtag Tracker</a>
+                    <a class="dropdown-item" href="inbox.html">Comment/DM Digest</a>
+                    <a class="dropdown-item" href="collab.html">Brand Deal Tracker</a>
+                    <a class="dropdown-item" href="profile.html">Profile</a>
+                    <a class="dropdown-item" href="settings.html">Settings</a>
+                </div>
+            </div>
+        </nav>
+        <a href="#" class="profile-btn" onclick="logoutUser(event)">Logout</a>
+    </header>
+
+    <section class="dashboard-banner" style="position:relative; overflow:hidden; border:1px solid rgba(99,102,241,0.4); background: linear-gradient(135deg, rgba(15,23,42,0.9) 0%, rgba(30,27,75,0.9) 100%);">
+        <div style="position:absolute; right:0; top:0; bottom:0; width:45%; opacity:0.35; background:url('assets/creator_studio_hero.png') center/cover no-repeat; mask-image: linear-gradient(to left, rgba(0,0,0,1), rgba(0,0,0,0)); -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1), rgba(0,0,0,0)); pointer-events:none;"></div>
+        <div class="welcome-copy" style="position:relative; z-index:2;">
+            <p class="eyebrow">Welcome back, Creator</p>
+            <h2>Welcome to SocialFlow AI: AI Agent Manager</h2>
+            <p>Supercharge your creator workflow with visual AI scanners, multi-slide carousel builders, competitor radars, and automated peak-hour scheduling.</p>
+            <p class="daily-spark" id="dailySpark">Your daily content spark will appear here.</p>
+        </div>
+        <div class="welcome-actions" style="position:relative; z-index:2;">
+            <div class="metric-pill">
+                <span>Total Reach</span>
+                <strong id="statReach">342.8K</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Engagement</span>
+                <strong id="statEngagement" style="color:#10b981;">6.42%</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Active Campaigns</span>
+                <strong id="statCampaigns" style="color:#f97316;">7</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="activity-section">
+        <div class="card-heading">
+            <h2>🕐 Recent Activity</h2>
+            <p>Latest posts, saved content, and brand deals across your workspace.</p>
+        </div>
+        <div id="activityFeed" class="activity-feed"></div>
+    </section>
+
+    <main class="dashboard-grid">
+        <section class="tool-card" style="border: 1px solid rgba(249,115,22,0.5); background: linear-gradient(135deg, #1e293b 0%, #431407 100%); grid-column: span 1 / -1;">
+            <div class="card-heading">
+                <h2>🎬 AI Short Video Generator (Reels / TikTok / Shorts)</h2>
+                <p>Text/Blog to vertical short video with voiceover & auto-captions</p>
+            </div>
+            <p class="card-description">Turn any text prompt or blog post into a high-engaging vertical video complete with stock footage scene breakdown, AI voiceover audio preview, and styled subtitles!</p>
+            <a href="videogen.html" class="card-link-btn" style="background:#f97316; color:#fff; font-size:1.05rem; padding:14px 28px;">⚡ Open AI Video Generator Studio</a>
+        </section>
+
+        <section class="tool-card" style="border: 1px solid rgba(129,140,248,0.5); background: linear-gradient(135deg, #1e1b4b 0%, #31103f 100%);">
+            <div class="card-heading">
+                <h2>🎙️ Brand Voice Trainer & Persona Engine</h2>
+                <p>AI style & tone customization from past posts</p>
+            </div>
+            <p class="card-description">Feed sample posts to train the AI on your unique vocabulary, sentence structure, formality, and emoji density so generated copy is 100% authentic!</p>
+            <a href="brandvoice.html" class="card-link-btn" style="background:#818cf8; color:#fff;">Go to Brand Voice Trainer</a>
+        </section>
+
+        <section class="tool-card" style="border: 1px solid rgba(249,115,22,0.5); background: linear-gradient(135deg, #1e293b 0%, #431407 100%);">
+            <div class="card-heading">
+                <h2>📸 AI Photo & Video Content Assistant</h2>
+                <p>Instant media scanner & caption generator</p>
+            </div>
+            <p class="card-description">Upload any photo or video file. AI instantly scans the visual scene and suggests viral captions, targeted hashtag sets, and peak posting times!</p>
+            <a href="upload.html" class="card-link-btn" style="background:#f97316; color:#fff;">⚡ Upload Photo / Video Scanner</a>
+        </section>
+
+        <section class="tool-card" style="border: 1px solid rgba(249,115,22,0.5); background: linear-gradient(135deg, #1e1b4b 0%, #31103f 100%);">
+            <div class="card-heading">
+                <h2>📢 AI Digital Marketing & Ad Generator</h2>
+                <p>Facebook, Instagram & LinkedIn campaign copy</p>
+            </div>
+            <p class="card-description">Generate high-converting headlines, primary copy angles, CTA buttons, and Meta ad targeting interests in seconds!</p>
+            <a href="adgenerator.html" class="card-link-btn" style="background:#f97316; color:#fff;">Go to Ad Copy Generator</a>
+        </section>
+
+        <section class="tool-card" style="border: 1px solid rgba(16,185,129,0.5); background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);">
+            <div class="card-heading">
+                <h2>🎁 AI Lead Magnet & Content Upgrade Builder</h2>
+                <p>High-converting opt-in resource builder</p>
+            </div>
+            <p class="card-description">Generate viral eBook titles, checklist outlines, opt-in headlines, and 3-step automated email welcome sequences!</p>
+            <a href="leadmagnet.html" class="card-link-btn" style="background:#10b981; color:#fff;">Go to Lead Magnet Builder</a>
+        </section>
+
+        <section class="tool-card" style="border: 1px solid rgba(99,102,241,0.5); background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);">
+            <div class="card-heading">
+                <h2>🧮 AI Marketing ROI & Ad Spend Calculator</h2>
+                <p>Campaign profitability & ROAS forecast</p>
+            </div>
+            <p class="card-description">Calculate projected revenue, Return on Ad Spend (ROAS), Customer Acquisition Cost (CAC), and profit verdicts!</p>
+            <a href="roicalculator.html" class="card-link-btn" style="background:#6366f1; color:#fff;">Go to ROI Calculator</a>
+        </section>
+
+        <section class="tool-card" style="border: 1px solid rgba(59,130,246,0.5); background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);">
+            <div class="card-heading">
+                <h2>🖼️ Creator Graphic & Watermark Studio</h2>
+                <p>Aspect cropper & handle overlay</p>
+            </div>
+            <p class="card-description">Crop graphics to 9:16 (Reels/Shorts), 1:1 (Posts), or 16:9 (YouTube) and overlay your custom creator handle watermark.</p>
+            <a href="studio.html" class="card-link-btn" style="background:#3b82f6; color:#fff;">Go to Graphic Studio</a>
+        </section>
+
+        <section class="tool-card" style="border: 1px solid rgba(16,185,129,0.4); background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);">
+            <div class="card-heading">
+                <h2>📡 AI Competitor & Hook Radar</h2>
+                <p>Niche intelligence tracker</p>
+            </div>
+            <p class="card-description">Track competitor accounts, extract high-converting viral hooks, and benchmark engagement scores.</p>
+            <a href="radar.html" class="card-link-btn" style="background:#10b981; color:#fff;">Go to Radar Tracker</a>
+        </section>
+
+        <section class="tool-card" style="border:1px solid rgba(16,185,129,0.5); background:linear-gradient(135deg, rgba(6,78,59,0.7) 0%, rgba(15,23,42,0.9) 100%);">
+            <div class="card-heading">
+                <h2>👥 Manager & Live User Login Sheet</h2>
+                <p>Open team & user login audit spreadsheet</p>
+            </div>
+            <p class="card-description">Add user accounts, manage team roles (Creators, Editors, Admins), and view real-time Google Sheet login audit logs.</p>
+            <a href="manager.html" class="card-link-btn" style="background:#10b981; color:#fff;">📊 Open User Manager & Login Audit Sheet</a>
+        </section>
+
+        <!-- Secondary Utilities Section -->
+        <div style="grid-column: span 1 / -1; margin-top:24px; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:8px;">
+            <h3 style="color:#94a3b8; font-size:1.1rem; margin:0;">🛠️ Secondary Content & Utility Extensions</h3>
+            <p style="font-size:0.85rem; color:#64748b; margin-top:2px;">Auxiliary tools for specific format previews, briefs, and daily sparks.</p>
+        </div>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>✨ AI Caption & Hook Builder</h2>
+                <p>Dedicated scroll-stopping hook studio</p>
+            </div>
+            <p class="card-description">Generate captions, save ideas, and evaluate A/B curiosity hooks on a dedicated workspace page.</p>
+            <a href="caption.html" class="card-link-btn">Go to Caption Studio</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>🖼️ Post Layout Previewer</h2>
+                <p>Social mock-up preview</p>
+            </div>
+            <p class="card-description">Visualize how your captions, handles, and hashtags look on mock Instagram feed layouts.</p>
+            <a href="preview.html" class="card-link-btn">Go to Post Preview</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>📋 Campaign Brief Builder</h2>
+                <p>Client pitch & brief exporter</p>
+            </div>
+            <p class="card-description">Create structured briefs for brand sponsorship pitches, client campaigns, or team handoffs.</p>
+            <a href="brief.html" class="card-link-btn">Go to Campaign Brief</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>⏰ Best Posting Time Predictor</h2>
+                <p>Peak engagement calculator</p>
+            </div>
+            <p class="card-description">Calculate specific hourly slots and peak engagement days tailored to your account followers.</p>
+            <a href="predictor.html" class="card-link-btn">Go to Time Predictor</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>📈 Analytics</h2>
+                <p>Open the analytics page.</p>
+            </div>
+            <p class="card-description">Review engagement trends and weekly performance metrics.</p>
+            <a href="analytics.html" class="card-link-btn">Go to Analytics</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>💾 Saved Library</h2>
+                <p>Open your saved content library.</p>
+            </div>
+            <p class="card-description">Manage saved captions, briefs, and workflow rules.</p>
+            <a href="saved.html" class="card-link-btn">Go to Saved Library</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>💡 Daily Prompt Feed</h2>
+                <p>Open the daily content idea page.</p>
+            </div>
+            <p class="card-description">Get three niche-aware post ideas every morning.</p>
+            <a href="ideas.html" class="card-link-btn">Go to Prompt Feed</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>🗂️ Batch Content Day</h2>
+                <p>Open the batch planning mode.</p>
+            </div>
+            <p class="card-description">Create captions, hashtags, and timing for five topics at once.</p>
+            <a href="batch.html" class="card-link-btn">Go to Batch Planner</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>♻️ Repurpose Post</h2>
+                <p>Open the content recycling tool.</p>
+            </div>
+            <p class="card-description">Turn a top-performing post into a fresh version.</p>
+            <a href="repurpose.html" class="card-link-btn">Go to Repurpose</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>📋 Weekly Digest</h2>
+                <p>Open the performance summary page.</p>
+            </div>
+            <p class="card-description">Get a plain-English recap of what worked this week.</p>
+            <a href="digest.html" class="card-link-btn">Go to Weekly Digest</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>🏷️ Hashtag Decay Tracker</h2>
+                <p>Open the hashtag health tool.</p>
+            </div>
+            <p class="card-description">Spot stale tags and get fresher hashtag suggestions.</p>
+            <a href="hashtag.html" class="card-link-btn">Go to Hashtag Tracker</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>📥 Comment / DM Digest</h2>
+                <p>Open the unified response assistant.</p>
+            </div>
+            <p class="card-description">Review flagged comments and DMs with AI-ready replies.</p>
+            <a href="inbox.html" class="card-link-btn">Go to Inbox Digest</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>🤝 Brand Deal Tracker</h2>
+                <p>Open the collab management page.</p>
+            </div>
+            <p class="card-description">Track sponsorship details, deadlines and payment status.</p>
+            <a href="collab.html" class="card-link-btn">Go to Brand Deal Tracker</a>
+        </section>
+
+        <section class="tool-card card-suggestions">
+            <div class="card-heading">
+                <h2>🚀 Post Suggestions</h2>
+                <p>Explore trending ideas and hooks.</p>
+            </div>
+            <p class="card-description">Discover content prompts, viral hooks, and topic ideas.</p>
+            <a href="suggestions.html" class="card-link-btn">Explore Suggestions</a>
+        </section>
+
+        <section class="tool-card card-templates">
+            <div class="card-heading">
+                <h2>📋 Templates</h2>
+                <p>Browse ready-made post templates.</p>
+            </div>
+            <p class="card-description">Use quick templates for educational, promotional, and inspirational posts.</p>
+            <a href="templates.html" class="card-link-btn">Browse Templates</a>
+        </section>
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>👤 Profile</h2>
+                <p>Open your profile page.</p>
+            </div>
+            <p class="card-description">View and edit your account details and preferences.</p>
+            <a href="profile.html" class="card-link-btn">Go to Profile</a>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>⚙️ Settings</h2>
+                <p>Open application settings.</p>
+            </div>
+            <p class="card-description">Adjust global preferences, notification settings, and integrations.</p>
+            <a href="settings.html" class="card-link-btn">Go to Settings</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-left">
+            <h3>🤖 Trendora: AI Agent Manager</h3>
+            <p>
+                AI-powered social media automation platform
+                for content creation, scheduling and analytics.
+            </p>
+        </div>
+
+        <div class="footer-center">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </div>
+
+        <div class="footer-right">
+            <p>Made by Ishita</p>
+            <p>2026 © All Rights Reserved</p>
+        </div>
+
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+<script>
+verifySessionAndRedirect();
+</script>
+</body>
+
+</html>
+

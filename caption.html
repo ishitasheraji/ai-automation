@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Caption Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand-group">
+            <span class="brand-mark">AI</span>
+            <div>
+                <p class="eyebrow">Trendora: AI Agent Manager</p>
+                <h1>Caption Generator</h1>
+            </div>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</button>
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+            <a href="suggestions.html" class="nav-link">🚀 Suggestions</a>
+            <a href="templates.html" class="nav-link">📋 Templates</a>
+            <a href="manager.html" class="nav-link">👥 Manager</a>
+            <a href="profile.html" class="nav-link">👤 Profile</a>
+            <a href="settings.html" class="nav-link">⚙️ Settings</a>
+            <div class="nav-dropdown">
+                <button type="button" class="nav-link dropdown-toggle" onclick="toggleDropdown()">➕ More Tools</button>
+                <div id="moreToolsMenu" class="dropdown-menu">
+                    <a class="dropdown-item" href="ideas.html">Daily Ideas</a>
+                    <a class="dropdown-item" href="batch.html">Batch Content</a>
+                    <a class="dropdown-item" href="repurpose.html">Repurpose</a>
+                    <a class="dropdown-item" href="multiformat.html">Cross-platform Reformat</a>
+                    <a class="dropdown-item" href="voice.html">Voice Caption</a>
+                    <a class="dropdown-item" href="digest.html">Weekly Digest</a>
+                    <a class="dropdown-item" href="hashtag.html">Hashtag Tracker</a>
+                    <a class="dropdown-item" href="inbox.html">Comment/DM Digest</a>
+                    <a class="dropdown-item" href="burnout.html">Burnout Scheduling</a>
+                    <a class="dropdown-item" href="collab.html">Brand Deal Tracker</a>
+                </div>
+            </div>
+        </nav>
+        <a href="login.html" class="profile-btn">Logout</a>
+    </header>
+
+    <div class="page-return"><a href="dashboard.html">← Back to Dashboard</a></div>
+
+    <section class="dashboard-banner">
+        <div class="welcome-copy">
+            <p class="eyebrow">Caption Builder</p>
+            <h2>Generate polished captions</h2>
+            <p>Create social captions faster with AI-powered ideas tailored to your topic.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="metric-pill">
+                <span>Saved Ideas</span>
+                <strong id="statSavedIdeas">—</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Engagement</span>
+                <strong id="statCaptionEngagement">—</strong>
+            </div>
+            <div class="metric-pill">
+                <span>Draft Time</span>
+                <strong>~30s</strong>
+            </div>
+        </div>
+    </section>
+
+    <main class="dashboard-grid">
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>✨ AI Caption & Scroll-Stopping Hook Generator</h2>
+                <p>Generate high-converting captions and scroll-stopping hooks with A/B variants.</p>
+            </div>
+            <input type="text" id="captionTopic" placeholder="Enter topic or prompt for caption & hooks..." value="AI Solopreneur Stack">
+            <button onclick="generateCaption()">✨ Generate Caption</button>
+            <button onclick="handleGenerateABHooks()" style="background:#f97316; margin-top:8px;">🔥 Generate 5-10 Scroll-Stopping Hooks (A/B Test)</button>
+
+            <textarea id="captionOutput" rows="6" placeholder="Caption will appear here" data-char-count="2200" style="margin-top:12px;"></textarea>
+            <div class="button-row">
+                <button class="save-btn" onclick="saveCaption()">💾 Save Caption</button>
+                <button class="secondary-btn" type="button" onclick="copyTextFromElement('captionOutput', 'Caption')">📋 Copy</button>
+            </div>
+        </section>
+
+        <section class="tool-card">
+            <div class="card-heading">
+                <h2>🪝 Generated Scroll-Stopping Hooks (A/B Test)</h2>
+                <p>Click any hook option to copy it to your clipboard.</p>
+            </div>
+            <div id="abHooksList" style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+                <div style="background:rgba(15,23,42,0.6); padding:12px; border-radius:8px; border-left:3px solid #6366f1;">
+                    <span style="font-size:0.75rem; color:#818cf8; font-weight:700;">[Variant A — Curiosity Hook]</span>
+                    <p style="margin:4px 0; color:#fff; font-weight:600;">"Why is nobody talking about this secret AI solopreneur tool?"</p>
+                    <span style="font-size:0.75rem; color:#10b981;">Est. CTR: 9.4% 🔥</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        async function handleGenerateABHooks() {
+            const topic = document.getElementById('captionTopic').value || 'AI Solopreneur Stack';
+            try {
+                const res = await fetch('/api/generate_hooks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ topic })
+                });
+                const data = await res.json();
+                if (data.hooks) {
+                    const container = document.getElementById('abHooksList');
+                    container.innerHTML = '';
+                    data.hooks.forEach((hook, i) => {
+                        const div = document.createElement('div');
+                        div.style.cssText = 'background:rgba(15,23,42,0.6); padding:12px; border-radius:8px; border-left:3px solid ' + (i % 2 === 0 ? '#6366f1' : '#f97316') + '; cursor:pointer;';
+                        div.onclick = () => {
+                            navigator.clipboard.writeText(hook.text);
+                            showToast(`Copied ${hook.type}!`, 'success');
+                        };
+                        div.innerHTML = `
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-size:0.75rem; color:${i % 2 === 0 ? '#818cf8' : '#f97316'}; font-weight:700;">[Variant ${String.fromCharCode(65 + i)} — ${hook.type}]</span>
+                                <span style="font-size:0.75rem; color:#10b981; font-weight:600;">Est. CTR: ${hook.predicted_ctr}</span>
+                            </div>
+                            <p style="margin:4px 0; color:#fff; font-weight:600; font-size:0.95rem;">"${hook.text}"</p>
+                        `;
+                        container.appendChild(div);
+                    });
+                    showToast('Generated 6 A/B Scroll-Stopping Hooks!', 'success');
+                }
+            } catch (err) {
+                console.error('Hooks error:', err);
+            }
+        }
+    </script>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <h3>🤖 Trendora: AI Agent Manager</h3>
+            <p>AI-powered social media automation platform for content creation, scheduling and analytics.</p>
+        </div>
+        <div class="footer-center">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </div>
+        <div class="footer-right">
+            <p>Made by Ishita</p>
+            <p>2026 © All Rights Reserved</p>
+        </div>
+    </footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
