@@ -4,7 +4,49 @@
 
 **SocialFlow AI** is a comprehensive, AI-powered social media management dashboard designed for content creators, agency managers, and marketing teams. It automates content creation, caption generation, post scheduling, trend analysis, and ROI calculation in a sleek, glassmorphic UI.
 
-🌐 **Live Demo (GitHub Pages):** [https://ishitasheraji.github.io/ai-automation/dashboard.html](https://ishitasheraji.github.io/ai-automation/dashboard.html)
+🌐 **LIVE WEBSITE DEMO:** [https://ishitasheraji.github.io/ai-automation/dashboard.html](https://ishitasheraji.github.io/ai-automation/dashboard.html)
+
+---
+
+## 🏗️ Architecture & System Workflow Diagram
+
+```mermaid
+graph TD
+    %% User & Platform Interface
+    User(["👤 User / Content Creator"]) --> |Interacts with| Dashboard["🎛️ SocialFlow Dashboard (HTML/CSS/JS)"]
+
+    subgraph "🎨 AI Content Generation Suite"
+        Dashboard --> VideoGen["📹 Video Studio (videogen.html)"]
+        Dashboard --> Carousel["🎠 Carousel Designer (carousel.html)"]
+        Dashboard --> Caption["✍️ Caption & Hashtag Engine (caption.html)"]
+        Dashboard --> AdGen["📢 Ad Copy Generator (adgenerator.html)"]
+        Dashboard --> Repurpose["🔄 Multi-Format Repurposer (repurpose.html)"]
+    end
+
+    subgraph "⚙️ AI Processing & Backend Core"
+        VideoGen --> AI_Engine["🧠 AI Automation Core (script.js / Python Flask)"]
+        Carousel --> AI_Engine
+        Caption --> AI_Engine
+        AdGen --> AI_Engine
+        Repurpose --> AI_Engine
+        
+        AI_Engine <--> BrandVoice["🗣️ Brand Voice Memory (brandvoice.html)"]
+    end
+
+    subgraph "📊 Analytics & Optimization Engine"
+        AI_Engine --> Predictor["📈 Virality Score Predictor (predictor.html)"]
+        AI_Engine --> TrendRadar["📡 Sound & Topic Trend Radar (radar.html)"]
+        AI_Engine --> ROICalc["💰 ROI & Revenue Calculator (roicalculator.html)"]
+    end
+
+    subgraph "🚀 Distribution & Publishing"
+        Dashboard --> Schedule["📅 Visual Scheduler (schedule.html)"]
+        Dashboard --> Inbox["📥 Unified Inbox (inbox.html)"]
+        
+        Schedule --> Socials["🌐 Social Networks (Instagram, TikTok, YouTube, X, LinkedIn)"]
+        Inbox <--> Socials
+    end
+```
 
 ---
 
@@ -28,6 +70,22 @@
 - **Unified Social Inbox (`inbox.html`):** Centralized DM and comment management across Instagram, YouTube, and LinkedIn.
 - **Brand Voice Engine (`brandvoice.html`):** Customizable AI memory tuned to match your brand's unique tone and guidelines.
 - **Automated Workflows (`workflow.html`):** Multi-step triggers (e.g., auto-reply to DMs when a post gets 100+ comments).
+
+---
+
+## 🌟 Live Demo Links
+
+Click any of the links below to test the live web app directly:
+
+| Page | Live Demo Link |
+| :--- | :--- |
+| 🎛️ **Main Executive Dashboard** | [Open Dashboard](https://ishitasheraji.github.io/ai-automation/dashboard.html) |
+| 🔑 **Authentication & Login** | [Open Login Page](https://ishitasheraji.github.io/ai-automation/login.html) |
+| 📹 **AI Video Generator** | [Open Video Studio](https://ishitasheraji.github.io/ai-automation/videogen.html) |
+| 📊 **Performance Analytics** | [Open Analytics Hub](https://ishitasheraji.github.io/ai-automation/analytics.html) |
+| 📅 **Content Schedule Planner** | [Open Schedule Calendar](https://ishitasheraji.github.io/ai-automation/schedule.html) |
+| 🎠 **Carousel Post Designer** | [Open Carousel Creator](https://ishitasheraji.github.io/ai-automation/carousel.html) |
+| 💰 **ROI Calculator** | [Open ROI Calculator](https://ishitasheraji.github.io/ai-automation/roicalculator.html) |
 
 ---
 
@@ -82,21 +140,6 @@ pip install -r requirements.txt
 # Start Flask server
 python backend/app.py
 ```
-
----
-
-## 🌟 Live Deployment (GitHub Pages)
-
-This project is deployed live via **GitHub Pages**.
-
-- 🎯 **Main Dashboard:** [https://ishitasheraji.github.io/ai-automation/dashboard.html](https://ishitasheraji.github.io/ai-automation/dashboard.html)
-- 🔑 **Login Screen:** [https://ishitasheraji.github.io/ai-automation/login.html](https://ishitasheraji.github.io/ai-automation/login.html)
-- 📈 **Analytics Hub:** [https://ishitasheraji.github.io/ai-automation/analytics.html](https://ishitasheraji.github.io/ai-automation/analytics.html)
-
-To enable GitHub Pages in your own fork:
-1. Go to **Settings** > **Pages**.
-2. Under **Build and deployment** > **Branch**, select `main` branch and `/ (root)` folder.
-3. Click **Save**.
 
 ---
 
